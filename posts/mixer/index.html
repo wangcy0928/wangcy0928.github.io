@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Herringbone Micromixer | Changyu Wang</title>
-<meta name="description" content="COMSOL study of a PDMS-on-glass passive micromixer with Ti/Au impedance electrodes: a teardrop-pillar design (V1) against a staggered-herringbone redesign (V2). Outlet mixing index rises from 0.15 to 0.98.">
+<title>LNP Micromixer | Changyu Wang</title>
+<meta name="description" content="Microfluidic mixer for drug nanoparticle (LNP) formulation: diagnosing a failed passive mixer, redesigning it as a staggered herringbone mixer, and validating the fix in a coupled COMSOL flow, species and electrode model. Outlet mixing index 0.15 to 0.98.">
 <script>
 try{var t=localStorage.getItem('cw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 try{if(localStorage.getItem('cw-lang')==='zh')document.documentElement.lang='zh-CN'}catch(e){}
@@ -138,8 +138,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
 .scale{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px;margin-top:-6px}
 .scale i{display:inline-block;width:180px;max-width:40%;height:9px;background:linear-gradient(90deg,#00008f,#0040ff,#00e0ff,#80ff80,#ffe000,#ff3000,#800000)}
 @media (max-width:700px){.pair{grid-template-columns:1fr}}
-td.v1,td.v2{font-family:var(--mono);font-size:14px}
-td.v2{color:var(--good)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;font-weight:600}
+.dec td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+.dec td{vertical-align:top}
+.issues{display:grid;gap:14px}
+.issue{border:1px solid var(--line);background:var(--surface);padding:16px 18px;display:grid;gap:8px}
+.issue h3{margin:0;font-size:17px}
+.issue dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+.issue dt{color:var(--soft);font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}
+.issue dd{margin:0;color:var(--muted)}
+.issue dd.fix{color:var(--text)}
+@media (max-width:560px){.issue dl{grid-template-columns:1fr}.issue dt{padding-top:6px}}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.calc div{background:var(--surface);padding:14px 16px;display:grid;gap:2px}
+.calc b{font-family:var(--mono);font-size:20px;color:var(--text)}
+.calc span{font-size:14px;color:var(--soft)}
+@media (max-width:720px){.calc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -157,45 +171,100 @@ td.v2{color:var(--good)}
 <article>
   <a class="back" href="../../#mixer"><span data-l="en">← All projects</span><span data-l="zh">← 全部项目</span></a>
   <p class="eyebrow">2026 · University of Pennsylvania · MEAM 5180</p>
-  <h1><span data-l="en">Herringbone Micromixer with Impedance Sensing</span><span data-l="zh">带阻抗检测的人字形被动微混合器</span></h1>
-  <p class="lede" data-l="en">A PDMS-on-glass passive micromixer with Ti/Au electrodes that read mixing quality as electrical resistance. I modelled the original teardrop-pillar design (V1) and my staggered-herringbone redesign (V2) in COMSOL, coupling flow, species transport and the electrode response in one model. The redesign raises the outlet mixing index from 0.15 to 0.98.</p>
-  <p class="lede" data-l="zh">一个 PDMS 键合玻璃的被动微混合器，出口处的 Ti/Au 电极通过电阻判断混合程度。我在 COMSOL 中对原始的水滴柱设计（V1）和我重新设计的错位人字形凹槽方案（V2）分别建模，把流场、物质输运和电极响应耦合在同一个模型里。改进后出口混合指数从 0.15 提高到 0.98。</p>
+  <h1><span data-l="en">Microfluidic Mixer for Drug Nanoparticle (LNP) Formulation</span><span data-l="zh">药物纳米颗粒（LNP）制备用微流控混合器</span></h1>
+  <p class="lede" data-l="en">A PDMS-on-glass passive micromixer with on-chip Ti/Au electrodes that read mixing quality as electrical resistance. The original design did not mix. I found out why in simulation, redesigned it as a staggered herringbone mixer, and validated the redesign in a coupled flow, species and electrical COMSOL model: outlet mixing index rose from 0.15 to 0.98.</p>
+  <p class="lede" data-l="zh">一个 PDMS 键合玻璃的被动微混合器，出口处的 Ti/Au 电极通过电阻判断混合程度。原设计混不匀；我用仿真找到原因，改为错位人字形凹槽结构，并用流场、传质和电场耦合的 COMSOL 模型验证：出口混合指数从 0.15 提高到 0.98。</p>
 
   <figure class="plot"><img src="sections.png" alt="Eight V2 cross-sections, one per herringbone cycle, showing the two streams being folded together" loading="lazy">
-    <figcaption><span data-l="en">V2 cross-sections after 0 to 7 herringbone cycles. Red = stream 1, blue = stream 2; uniform colour means mixed.</span><span data-l="zh">V2 在 0–7 个人字形周期后的截面浓度。红色为流体 1，蓝色为流体 2，颜色均匀表示混合完成。</span></figcaption></figure>
+    <figcaption><span data-l="en">Redesigned mixer (V2): cross-sections after 0 to 7 herringbone cycles. Red = stream 1, blue = stream 2; uniform colour means mixed.</span><span data-l="zh">改进后的混合器（V2）在 0–7 个人字形周期后的截面浓度。红色为流体 1，蓝色为流体 2，颜色均匀表示混合完成。</span></figcaption></figure>
 
   <div class="facts">
-    <div><span><span data-l="en">My part</span><span data-l="zh">负责部分</span></span><b><span data-l="en">CAD, simulation, analysis</span><span data-l="zh">CAD、仿真、数据分析</span></b></div>
+    <div><span><span data-l="en">My part</span><span data-l="zh">负责部分</span></span><b><span data-l="en">Diagnosis, redesign, CAD, simulation</span><span data-l="zh">诊断、改进设计、CAD、仿真</span></b></div>
     <div><span><span data-l="en">Tools</span><span data-l="zh">工具</span></span><b>COMSOL 6.4, MATLAB, CadQuery</b></div>
     <div><span><span data-l="en">Outlet MI</span><span data-l="zh">出口 MI</span></span><b>0.15 → 0.98</b></div>
-    <div><span><span data-l="en">Sensor contrast</span><span data-l="zh">电极信号</span></span><b><span data-l="en">740× → 1.03× mixed value</span><span data-l="zh">混合值的 740× → 1.03×</span></b></div>
+    <div><span><span data-l="en">Sensor reading</span><span data-l="zh">电极读数</span></span><b><span data-l="en">740× → 1.03× mixed value</span><span data-l="zh">混合值的 740× → 1.03×</span></b></div>
   </div>
 
-  <h2><span data-l="en">Problem</span><span data-l="zh">问题</span></h2>
-  <p class="prose" data-l="en">The device is meant to mix two streams for lipid-nanoparticle formulation and confirm the mixing on-chip, with no active actuator. In V1, 23 teardrop pillars and three guide fins sit in a 1.2 × 0.4 mm channel. The layout is mirror-symmetric about the centre line, so the flow splits and rejoins without carrying fluid across the interface. At a Péclet number around 10⁴, diffusion alone cannot close that gap within a few millimetres.</p>
-  <p class="prose" data-l="zh">这个器件用于脂质纳米颗粒（LNP）制备时混合两股流体，并在片上确认混合效果，不需要主动驱动部件。V1 在 1.2 × 0.4 mm 的通道里放了 23 个水滴形柱和 3 片导流鳍，整体关于中心线左右对称，流体分开后又原样汇合，没有跨过界面的横向流动。Péclet 数约为 10⁴，只靠扩散在几毫米内混不匀。</p>
+  <nav class="toc" aria-label="Sections"><a href="#bg"><span data-l="en">Background</span><span data-l="zh">背景</span></a><a href="#role"><span data-l="en">My role</span><span data-l="zh">我的工作</span></a><a href="#diag"><span data-l="en">Diagnosis</span><span data-l="zh">诊断</span></a><a href="#design"><span data-l="en">Design decisions</span><span data-l="zh">设计决策</span></a><a href="#model"><span data-l="en">Model</span><span data-l="zh">建模</span></a><a href="#results"><span data-l="en">Results</span><span data-l="zh">结果</span></a><a href="#issues"><span data-l="en">Problems solved</span><span data-l="zh">问题与解决</span></a><a href="#limits"><span data-l="en">Limits & next</span><span data-l="zh">局限与下一步</span></a></nav>
 
-  <h2><span data-l="en">Redesign</span><span data-l="zh">改进设计</span></h2>
-  <p class="prose" data-l="en">V2 uses a staggered herringbone mixer (Stroock et al., 2002) in a narrower 0.6 × 0.25 mm channel. Asymmetric chevron grooves in the ceiling drive a helical secondary flow that stretches and folds the interface, and the groove apex switches side every half-cycle.</p>
-  <p class="prose" data-l="zh">V2 改用错位人字形凹槽混合器（Stroock 等，2002），通道收窄为 0.6 × 0.25 mm。顶面的非对称人字形凹槽产生螺旋状二次流，不断拉伸、折叠两股流体的界面，凹槽顶点每半个周期换一次边。</p>
+  <h2 id="bg"><span data-l="en">Background: why mixing speed matters</span><span data-l="zh">背景：为什么混合速度很重要</span></h2>
+
+  <p class="prose" data-l="en">Lipid nanoparticles, the carriers in mRNA vaccines, form when lipids dissolved in ethanol meet an aqueous buffer. If the two streams mix faster than the lipids self-assemble, the particles come out small and uniform; slow mixing gives large, scattered sizes. Microfluidic channels give that control, but at this scale flow is laminar, so the streams slide past each other instead of stirring.</p>
+  <p class="prose" data-l="zh">脂质纳米颗粒（mRNA 疫苗的递送载体）是在溶于乙醇的脂质与水相缓冲液相遇时形成的。如果两股流体的混合快于脂质自组装，颗粒就小而均匀；混合慢则粒径大、分布宽。微流控通道可以精确控制这一过程，但在这个尺度下流动是层流，两股流体只会并排流动，不会自然搅混。</p>
+
+  <div class="calc">
+    <div><b>Re ≈ 13</b><span><span data-l="en">Laminar: no turbulence to help</span><span data-l="zh">层流，没有湍流帮忙</span></span></div>
+    <div><b>Pe ≈ 10⁴</b><span><span data-l="en">Convection beats diffusion 10,000 : 1</span><span data-l="zh">对流比扩散快约 1 万倍</span></span></div>
+    <div><b>~90 s vs ~1 s</b><span><span data-l="en">Diffusion time across the stream vs time spent in the mixer</span><span data-l="zh">跨流体扩散所需时间 vs 在混合器中的停留时间</span></span></div>
+  </div>
+  <p class="prose" data-l="en">So the channel itself has to fold the two streams together. The project goal: a passive mixer with no moving parts, plus electrodes that confirm on the chip that mixing actually happened.</p>
+  <p class="prose" data-l="zh">所以必须靠通道结构把两股流体折叠在一起。项目目标：一个没有运动部件的被动混合器，再加上能在片上确认确实混匀的电极。</p>
+
+  <p class="small"><span data-l="en">Estimates for the V2 channel at 0.32 mL/min total, D ≈ 10⁻⁹ m²/s for small solutes.</span><span data-l="zh">按 V2 通道、总流量 0.32 mL/min、小分子扩散系数 D ≈ 10⁻⁹ m²/s 估算。</span></p>
+
+  <h2 id="role"><span data-l="en">My role</span><span data-l="zh">我的工作</span></h2>
 
   <ul class="prose">
-    <li data-l="en">Groove depth 125 µm (depth ratio 0.5), angle 45°, apex at 2/3 of the width.</li>
-    <li data-l="zh">凹槽深 125 µm（深度比 0.5），角度 45°，顶点位于宽度的 2/3 处。</li>
-    <li data-l="en">10 grooves per half-cycle at 0.22 mm pitch; one cycle is 5.2 mm.</li>
-    <li data-l="zh">每半周期 10 条凹槽，间距 0.22 mm；一个周期 5.2 mm。</li>
-    <li data-l="en">7 cycles (140 grooves, 36.4 mm), then the electrode pair.</li>
-    <li data-l="zh">共 7 个周期（140 条凹槽，36.4 mm），之后是电极对。</li>
+    <li data-l="en">Diagnosed why the original pillar design failed, using simulation.</li>
+    <li data-l="zh">用仿真找出原柱状设计不起作用的原因。</li>
+    <li data-l="en">Redesigned the mixer: herringbone geometry, cycle count and channel size, built as parametric CadQuery CAD together with a casting mold.</li>
+    <li data-l="zh">重新设计混合器：确定人字形凹槽参数、周期数和通道尺寸，用 CadQuery 做成参数化 CAD，并配套浇注模具。</li>
+    <li data-l="en">Built, solved and debugged the COMSOL models of both designs, and post-processed the data in MATLAB.</li>
+    <li data-l="zh">搭建、求解并调试两种设计的 COMSOL 模型，用 MATLAB 做后处理。</li>
+    <li data-l="en">Cross-checked the results against an independent particle-tracking model and a SolidWorks flow simulation.</li>
+    <li data-l="zh">用独立的粒子追踪模型和 SolidWorks 流动仿真交叉验证结果。</li>
   </ul>
 
-  <h2><span data-l="en">V1 vs V2</span><span data-l="zh">V1 与 V2 对比</span></h2>
-  <p class="prose" data-l="en">Same flow rates (0.08 + 0.24 mL/min), fluids and physics settings for both. The channels differ in length, so the top views are not at the same scale.</p>
-  <p class="prose" data-l="zh">两个模型的流量（0.08 + 0.24 mL/min）、流体和物理设置完全相同。两条通道长度不同，所以俯视图比例尺不一样。</p>
+  <h2 id="diag"><span data-l="en">Step 1 · Diagnosis: why the original design did not mix</span><span data-l="zh">第一步 · 诊断：原设计为什么混不匀</span></h2>
+
+  <p class="prose" data-l="en">V1 places 23 teardrop pillars and three guide fins in a 1.2 × 0.4 mm channel. The pillars disturb the flow, but the layout is mirror-symmetric about the centre line, and the interface between the streams sits exactly on that line. Whatever the flow does on one side it undoes on the other, so nothing carries fluid across the interface.</p>
+  <p class="prose" data-l="zh">V1 在 1.2 × 0.4 mm 的通道内布置了 23 个水滴形柱和 3 片导流鳍。柱子确实扰动了流动，但整体布局关于中心线对称，而两股流体的界面正好落在中心线上。一侧的流动被另一侧抵消，没有任何流动把流体带过界面。</p>
+
+  <p class="prose" data-l="en">The simulation confirms it: peak transverse velocity is only 1.5 mm/s with no vortex, and the outlet mixing index is 0.15. Adding more pillars would not fix this. The symmetry had to go.</p>
+  <p class="prose" data-l="zh">仿真证实了这一点：最大横向速度只有 1.5 mm/s，没有形成涡，出口混合指数仅 0.15。再加柱子也解决不了，必须打破对称性。</p>
+
+  <h2 id="design"><span data-l="en">Step 2 · Design decisions</span><span data-l="zh">第二步 · 设计决策</span></h2>
+
+  <div class="tbl"><table class="dec">
+    <thead><tr><th><span data-l="en">Decision</span><span data-l="zh">决策</span></th><th><span data-l="en">Choice</span><span data-l="zh">选择</span></th><th><span data-l="en">Why</span><span data-l="zh">原因</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-l="en">Mixing principle</span><span data-l="zh">混合原理</span></td><td><span data-l="en">Passive chaotic advection: staggered herringbone grooves</span><span data-l="zh">被动混沌对流：错位人字形凹槽</span></td><td><span data-l="en">No power or moving parts. Works at Re ≈ 13, where serpentine (Dean-flow) mixers are weak. It is also the geometry behind published LNP microfluidic formulation (Belliveau et al., 2012).</span><span data-l="zh">无需供电和运动部件；在 Re ≈ 13 时依然有效，而蛇形通道（Dean 涡）在这个雷诺数下效果很弱；也是已发表的 LNP 微流控制备工作采用的结构（Belliveau 等，2012）。</span></td></tr>
+      <tr><td><span data-l="en">Groove geometry</span><span data-l="zh">凹槽参数</span></td><td><span data-l="en">Depth ratio 0.5 (125 µm), 45°, apex at 2/3 width</span><span data-l="zh">深度比 0.5（125 µm）、45°、顶点位于 2/3 宽度</span></td><td><span data-l="en">Inside the range Stroock et al. (2002) found to give the strongest transverse flow; the off-centre apex makes the two vortices unequal, which is what folds the interface.</span><span data-l="zh">处于 Stroock 等（2002）给出的横向流动最强的参数范围；顶点偏心使两个涡大小不同，界面因此被折叠。</span></td></tr>
+      <tr><td><span data-l="en">Channel size</span><span data-l="zh">通道尺寸</span></td><td><span data-l="en">0.6 × 0.25 mm (V1: 1.2 × 0.4 mm)</span><span data-l="zh">0.6 × 0.25 mm（V1：1.2 × 0.4 mm）</span></td><td><span data-l="en">Halves the distance a molecule must diffuse, and gives a 0.5 depth ratio with 125 µm grooves.</span><span data-l="zh">把分子需要扩散的距离减半，同时让 125 µm 深的凹槽正好对应 0.5 的深度比。</span></td></tr>
+      <tr><td><span data-l="en">Number of cycles</span><span data-l="zh">周期数</span></td><td><span data-l="en">7 cycles (36.4 mm)</span><span data-l="zh">7 个周期（36.4 mm）</span></td><td><span data-l="en">COMSOL reaches MI = 0.9 after about 5 cycles, particle tracking after about 6.5. I sized for the conservative model and kept one cycle of margin.</span><span data-l="zh">COMSOL 约 5 个周期达到 MI = 0.9，粒子追踪约 6.5 个；按更保守的模型取值，并保留一个周期余量。</span></td></tr>
+      <tr><td><span data-l="en">Sensing</span><span data-l="zh">检测方式</span></td><td><span data-l="en">Ti/Au impedance electrodes after the mixer</span><span data-l="zh">混合段后的 Ti/Au 阻抗电极</span></td><td><span data-l="en">Label-free and real-time, and patterned in the same photolithography step as the rest of the device. Optical checks would need dye and a microscope.</span><span data-l="zh">无需标记、可实时读出，且能和器件其他部分在同一步光刻中制作；光学检测则需要染料和显微镜。</span></td></tr>
+      <tr><td><span data-l="en">Test fluids</span><span data-l="zh">测试液体</span></td><td><span data-l="en">DI water + saline/PBS at 1 : 3</span><span data-l="zh">去离子水 + 盐水/PBS，流量比 1 : 3</span></td><td><span data-l="en">Same viscosity, so the flow is unchanged; about 10⁴ conductivity contrast for the electrodes; safe and cheap. The 1 : 3 ratio matches the usual ethanol : aqueous ratio in LNP formulation.</span><span data-l="zh">黏度相同，流场不受影响；电导率相差约 10⁴ 倍，便于电极检测；安全、便宜。1 : 3 的流量比与 LNP 制备中常用的乙醇 : 水相比例一致。</span></td></tr>
+      <tr><td><span data-l="en">Simulation tool</span><span data-l="zh">仿真工具</span></td><td><span data-l="en">COMSOL Multiphysics 6.4</span><span data-l="zh">COMSOL Multiphysics 6.4</span></td><td><span data-l="en">One model carries flow → concentration → conductivity → electrode current, so the sensor result comes straight from the mixing result with no hand-off between tools.</span><span data-l="zh">一个模型就能完成 流场 → 浓度 → 电导率 → 电极电流 的传递，传感结果直接由混合结果得出，不需要在多个软件之间转换。</span></td></tr>
+    </tbody></table></div>
+
+  <h2 id="model"><span data-l="en">Step 3 · Simulation model</span><span data-l="zh">第三步 · 仿真模型</span></h2>
+
+  <ul class="prose">
+    <li data-l="en"><b>Physics:</b> Laminar Flow → Transport of Diluted Species → Electric Currents, solved as three sequential stationary steps.</li>
+    <li data-l="zh"><b>物理场：</b>层流 → 稀物质传递 → 电流，按三个稳态研究步依次求解。</li>
+    <li data-l="en"><b>Boundary conditions:</b> inlets 0.08 mL/min (c = 1) and 0.24 mL/min (c = 0), so fully mixed fluid has c = 0.25; outlet at zero pressure; electrode terminal at 0.1 V against ground across a 0.2 mm gap.</li>
+    <li data-l="zh"><b>边界条件：</b>入口 0.08 mL/min（c = 1）和 0.24 mL/min（c = 0），完全混合时 c = 0.25；出口压力为 0；电极端子 0.1 V，另一侧接地，间隙 0.2 mm。</li>
+    <li data-l="en"><b>Coupling:</b> conductivity σ = 1.5 S/m (saline) blended with 10⁻⁴ S/m (DI water) by the local concentration, with c bounded to [0, 1].</li>
+    <li data-l="zh"><b>耦合方式：</b>电导率按局部浓度在 1.5 S/m（盐水）和 10⁻⁴ S/m（去离子水）之间插值，c 限制在 [0, 1]。</li>
+    <li data-l="en"><b>Mesh:</b> V1 Fine (2.48 M elements), V2 Normal (1.61 M). V2 peak velocity of 70 mm/s matches a separate SolidWorks Flow Simulation (≈ 69 mm/s).</li>
+    <li data-l="zh"><b>网格：</b>V1 为 Fine（248 万单元），V2 为 Normal（161 万单元）。V2 峰值速度 70 mm/s，与 SolidWorks Flow Simulation 的结果（约 69 mm/s）一致。</li>
+    <li data-l="en"><b>Sensor metric:</b> resistance R = V / I at the electrode, compared with the same geometry filled with fully mixed fluid.</li>
+    <li data-l="zh"><b>传感指标：</b>电极电阻 R = V / I，与同一几何中充满完全混合流体时的电阻比较。</li>
+  </ul>
+
+  <div class="math">\[ \mathrm{MI}=1-\frac{\sigma_c}{\sqrt{\bar c\,(1-\bar c)}},\qquad \bar c=\frac{\sum u\,c}{\sum u},\qquad \sigma_c^2=\frac{\sum u\,(c-\bar c)^2}{\sum u} \]</div>
+  <p class="small" data-l="en">Flow-weighted mixing index: 0 means fully separated, 1 means uniform.</p>
+  <p class="small" data-l="zh">按流量加权的混合指数：0 表示完全分离，1 表示完全均匀。</p>
+
+  <h2 id="results"><span data-l="en">Results: V1 vs V2</span><span data-l="zh">结果：V1 与 V2 对比</span></h2>
+
+  <p class="prose" data-l="en">Same flow rates, fluids and solver settings for both. The channels differ in length, so the top views are not at the same scale.</p>
+  <p class="prose" data-l="zh">两个模型的流量、流体和求解设置完全相同。两条通道长度不同，所以俯视图比例尺不一样。</p>
 
   <h3 class="row-h"><span data-l="en">Geometry (top view)</span><span data-l="zh">几何（俯视图）</span></h3>
   <div class="pair">
-    <figure><div class="pic"><img src="geo_v1.png" alt="Geometry (top view), V1" loading="lazy"></div><figcaption><span class="vtag v1">V1</span><span data-l="en">23 teardrop pillars and 3 guide fins in a 1.2 × 0.4 mm channel</span><span data-l="zh">1.2 × 0.4 mm 通道内 23 个水滴形柱和 3 片导流鳍</span></figcaption></figure>
-    <figure><div class="pic"><img src="geo_v2.png" alt="Geometry (top view), V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">7 herringbone cycles (140 grooves) in a 0.6 × 0.25 mm channel</span><span data-l="zh">0.6 × 0.25 mm 通道内 7 个人字形周期（140 条凹槽）</span></figcaption></figure>
+    <figure><div class="pic"><img src="geo_v1.png" alt="Geometry (top view), V1" loading="lazy"></div><figcaption><span class="vtag v1">V1</span><span data-l="en">23 teardrop pillars and 3 guide fins, 1.2 × 0.4 mm channel</span><span data-l="zh">1.2 × 0.4 mm 通道，23 个水滴形柱和 3 片导流鳍</span></figcaption></figure>
+    <figure><div class="pic"><img src="geo_v2.png" alt="Geometry (top view), V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">7 herringbone cycles (140 grooves), 0.6 × 0.25 mm channel</span><span data-l="zh">0.6 × 0.25 mm 通道，7 个人字形周期（140 条凹槽）</span></figcaption></figure>
   </div>
   <h3 class="row-h"><span data-l="en">Velocity magnitude at mid-height</span><span data-l="zh">中间高度的速度大小</span></h3>
   <div class="pair">
@@ -204,14 +273,14 @@ td.v2{color:var(--good)}
   </div>
   <h3 class="row-h"><span data-l="en">Concentration at mid-height</span><span data-l="zh">中间高度的浓度</span></h3>
   <div class="pair">
-    <figure><div class="pic"><img src="con_v1.png" alt="Concentration at mid-height, V1" loading="lazy"></div><figcaption><span class="vtag v1">V1</span><span data-l="en">The two streams run side by side all the way to the outlet</span><span data-l="zh">两股流体一直并排流到出口</span></figcaption></figure>
-    <figure><div class="pic"><img src="con_v2.png" alt="Concentration at mid-height, V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">The interface is folded into the channel within a few cycles</span><span data-l="zh">几个周期内界面就被卷入通道内部</span></figcaption></figure>
+    <figure><div class="pic"><img src="con_v1.png" alt="Concentration at mid-height, V1" loading="lazy"></div><figcaption><span class="vtag v1">V1</span><span data-l="en">The two streams run side by side to the outlet</span><span data-l="zh">两股流体一直并排流到出口</span></figcaption></figure>
+    <figure><div class="pic"><img src="con_v2.png" alt="Concentration at mid-height, V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">The interface is folded into the channel within a few cycles</span><span data-l="zh">几个周期内界面被卷入通道内部</span></figcaption></figure>
   </div>
   <p class="scale">0<i></i>1</p>
   <h3 class="row-h"><span data-l="en">Secondary (transverse) flow, cross-section</span><span data-l="zh">二次流（横向流动）截面</span></h3>
   <div class="pair">
     <figure><div class="pic"><img src="sec_v1.png" alt="Secondary (transverse) flow, cross-section, V1" loading="lazy"></div><figcaption><span class="vtag v1">V1</span><span data-l="en">≈ 1.5 mm/s, mirror-symmetric, no vortex</span><span data-l="zh">约 1.5 mm/s，左右对称，没有涡</span></figcaption></figure>
-    <figure><div class="pic"><img src="sec_v2.png" alt="Secondary (transverse) flow, cross-section, V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">≈ 7 mm/s (~10% of axial), two unequal vortices</span><span data-l="zh">约 7 mm/s（轴向的 10% 左右），两个不对称的涡</span></figcaption></figure>
+    <figure><div class="pic"><img src="sec_v2.png" alt="Secondary (transverse) flow, cross-section, V2" loading="lazy"></div><figcaption><span class="vtag v2">V2</span><span data-l="en">≈ 7 mm/s (~10% of axial), two unequal vortices</span><span data-l="zh">约 7 mm/s（约为轴向的 10%），两个不对称的涡</span></figcaption></figure>
   </div>
   <p class="scale">0<i></i>7 mm/s</p>
   <h3 class="row-h"><span data-l="en">Outlet cross-section</span><span data-l="zh">出口截面</span></h3>
@@ -236,47 +305,35 @@ td.v2{color:var(--good)}
       <tr><td><span data-l="en">Electrode resistance</span><span data-l="zh">电极电阻</span></td><td class="n">712 kΩ</td><td class="n">1.33 kΩ</td></tr>
       <tr class="best"><td><span data-l="en">Resistance ÷ fully mixed value</span><span data-l="zh">电阻 ÷ 完全混合时的值</span></td><td class="n">740×</td><td class="n">1.03×</td></tr>
     </tbody></table></div>
-
-  <h2><span data-l="en">Mixing along the channel</span><span data-l="zh">沿通道的混合过程</span></h2>
-  <p class="prose" data-l="en">The COMSOL concentration field passes MI = 0.9 between cycles 4 and 5. Particle tracking, which has no numerical diffusion, passes it between cycles 6 and 7, so the design keeps 7 cycles for margin.</p>
-  <p class="prose" data-l="zh">COMSOL 浓度场在第 4 到第 5 个周期之间超过 MI = 0.9；没有数值扩散的粒子追踪结果在第 6 到第 7 个周期之间超过，所以设计保留 7 个周期作为余量。</p>
-
   <figure class="plot"><img src="mi_cycles.png" alt="Mixing index versus number of herringbone cycles for V2, with the V1 outlet value as a reference line" loading="lazy">
-    <figcaption><span data-l="en">Mixing index of V2, sampled once per cycle. Dotted red line: V1 outlet value.</span><span data-l="zh">V2 每个周期末的混合指数。红色点线为 V1 出口值。</span></figcaption></figure>
+    <figcaption><span data-l="en">Mixing index along V2, one point per cycle. The two models agree on the trend; the cycle count follows the conservative particle-tracking curve.</span><span data-l="zh">V2 沿程混合指数，每个周期一个点。两种模型趋势一致，周期数按更保守的粒子追踪曲线确定。</span></figcaption></figure>
+  <p class="prose" data-l="en">For sensing, an unmixed stream leaves a low-conductivity layer over one electrode, so V1 reads 740 times the fully mixed resistance. V2 reads within 3% of it. A single resistance measurement is therefore enough to tell on the chip whether mixing worked.</p>
+  <p class="prose" data-l="zh">在电极检测上，未混匀的流体会在一侧电极上方留下低电导率层，所以 V1 的电阻是完全混合值的 740 倍；V2 与完全混合值相差不到 3%。因此只需测一次电阻，就能在片上判断混合是否到位。</p>
 
-  <h2><span data-l="en">Sensing</span><span data-l="zh">电极检测</span></h2>
-  <p class="prose" data-l="en">The electrode pair sits after the mixer with 0.1 V across a 0.2 mm gap. Conductivity follows the local concentration (DI water against saline), so an unmixed stream leaves a low-conductivity layer over one electrode. In V1 the resistance is 740 times the fully mixed value; in V2 it is within 3%. This gives a clear on-chip pass/fail signal for mixing.</p>
-  <p class="prose" data-l="zh">电极对位于混合段之后，间隙 0.2 mm，施加 0.1 V。电导率随局部浓度变化（去离子水与盐水），没混匀时会在一侧电极上方留下低电导率层。V1 的电阻是完全混合值的 740 倍，V2 只差 3% 以内，所以电极可以在片上直接判断是否混合到位。</p>
+  <h2 id="issues"><span data-l="en">Problems I ran into and how I solved them</span><span data-l="zh">遇到的问题与解决方法</span></h2>
 
+  <div class="issues">
+    <div class="issue"><h3>1. <span data-l="en">The CAD assembly could not be simulated</span><span data-l="zh">CAD 装配体无法直接用于仿真</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">COMSOL needs the fluid volume, but the assembly only contained the PDMS and glass solids.</span><span data-l="zh">COMSOL 需要的是流体所占的空间，而装配体里只有 PDMS 和玻璃实体。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Wrote a CadQuery script that subtracts the PDMS body from its bounding box and trims the ports to 0.5 mm stubs, giving one clean fluid solid.</span><span data-l="zh">编写 CadQuery 脚本，用 PDMS 包围盒减去 PDMS 实体，并把进出口截成 0.5 mm 短管，得到单一的流体实体。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">Both designs imported cleanly, and the same script regenerated the domain when V2 grew from 6 to 7 cycles.</span><span data-l="zh">两种设计都顺利导入；V2 从 6 个周期改为 7 个时，用同一脚本重新生成即可。</span></dd></dl></div>
+    <div class="issue"><h3>2. <span data-l="en">The concentration solver would not converge</span><span data-l="zh">浓度场求解不收敛</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">Convection dominates (Pe ≈ 10⁴), and the default iterative solver with automatic Newton stepping stalled.</span><span data-l="zh">对流占主导（Pe ≈ 10⁴），默认的迭代求解器加自动牛顿步长无法收敛。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Switched to a direct solver with constant Newton damping.</span><span data-l="zh">改用直接求解器，牛顿法阻尼设为常数。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">Converged in minutes on a 1.6–2.5 million element mesh.</span><span data-l="zh">在 160–250 万单元的网格上几分钟内收敛。</span></dd></dl></div>
+    <div class="issue"><h3>3. <span data-l="en">The electrical solver oscillated for 9,000 iterations</span><span data-l="zh">电场求解振荡了 9000 次迭代</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">Conjugate-gradient solver with quadratic elements on a 2.5 million element mesh.</span><span data-l="zh">在 250 万单元网格上使用二次单元加共轭梯度迭代求解器。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Used linear elements for the potential and a direct solver.</span><span data-l="zh">电势改用线性单元，并改用直接求解器。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">Solved in one pass.</span><span data-l="zh">一次求解完成。</span></dd></dl></div>
+    <div class="issue"><h3>4. <span data-l="en">Electrode resistance jumped with mesh size and changed sign</span><span data-l="zh">电极电阻随网格变化剧烈，甚至变号</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">R went 36.6 kΩ → 4.15 kΩ → 8.83 kΩ from coarse to fine mesh. Concentration undershot to c ≈ −0.05 at the sharp interface, so the conductivity formula produced negative σ in thin layers.</span><span data-l="zh">从粗到细网格，R 依次为 36.6 kΩ → 4.15 kΩ → 8.83 kΩ。在陡峭的浓度界面处出现数值下冲（c ≈ −0.05），电导率公式因此在薄层内给出负值。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Clamped c to [0, 1] inside the conductivity expression.</span><span data-l="zh">在电导率表达式中把 c 限制在 [0, 1]。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">A positive, physical 712 kΩ for V1. Lesson: check derived fields for unphysical values before trusting an integral.</span><span data-l="zh">V1 得到合理的正值 712 kΩ。经验：在相信积分结果之前，先检查导出量里有没有不符合物理的数值。</span></dd></dl></div>
+    <div class="issue"><h3>5. <span data-l="en">The COMSOL mixing index looked too good</span><span data-l="zh">COMSOL 算出的混合指数偏乐观</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">Numerical diffusion smears a sharp interface at high Péclet number, so mixing appears faster than it is.</span><span data-l="zh">高 Péclet 数下数值扩散会把陡峭界面抹平，混合看起来比实际更快。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Compared against an in-house lattice-Boltzmann particle-tracking model, which has no numerical diffusion, and sized the mixer on that curve.</span><span data-l="zh">与没有数值扩散的自编格子玻尔兹曼粒子追踪模型对比，并按这条曲线确定混合器长度。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">The design ranking is the same in both models; the cycle count comes from the conservative one.</span><span data-l="zh">两种模型给出的设计优劣一致，周期数取保守模型的结果。</span></dd></dl></div>
+    <div class="issue"><h3>6. <span data-l="en">A plain average of mesh nodes biased the mixing index</span><span data-l="zh">直接对网格节点求平均会让混合指数失真</span></h3><dl><dt><span data-l="en">Cause</span><span data-l="zh">原因</span></dt><dd><span data-l="en">Mesh nodes cluster near walls and grooves, and slow fluid near the walls contributes little to the outlet stream.</span><span data-l="zh">网格节点集中在壁面和凹槽附近，而壁面附近的慢速流体对出口流量贡献很小。</span></dd><dt><span data-l="en">Fix</span><span data-l="zh">解决</span></dt><dd class="fix"><span data-l="en">Interpolated each section onto a uniform 241 × 81 grid in MATLAB and weighted by local velocity.</span><span data-l="zh">在 MATLAB 中把每个截面插值到均匀的 241 × 81 网格，再按当地速度加权。</span></dd><dt><span data-l="en">Result</span><span data-l="zh">结果</span></dt><dd><span data-l="en">Mean concentration came out at 0.249–0.250 against the expected 0.25, a built-in mass-balance check.</span><span data-l="zh">平均浓度为 0.249–0.250，与理论值 0.25 一致，相当于自带一个质量守恒检查。</span></dd></dl></div>
+  </div>
 
-  <h2><span data-l="en">Method</span><span data-l="zh">建模方法</span></h2>
+  <h2 id="limits"><span data-l="en">Limitations and next steps</span><span data-l="zh">局限性与下一步</span></h2>
+
   <ul class="prose">
-    <li data-l="en"><b>Fluid domain:</b> extracted from the CAD assembly with CadQuery (PDMS bounding box minus the PDMS body), ports trimmed to 0.5 mm stubs.</li>
-    <li data-l="zh"><b>流体域：</b>用 CadQuery 从 CAD 装配体中提取（PDMS 包围盒减去 PDMS 实体），进出口截成 0.5 mm 短管。</li>
-    <li data-l="en"><b>Physics:</b> Laminar Flow → Transport of Diluted Species → Electric Currents, solved as three sequential stationary steps with direct solvers.</li>
-    <li data-l="zh"><b>物理场：</b>层流 → 稀物质传递 → 电流，三个稳态研究步依次求解，使用直接求解器。</li>
-    <li data-l="en"><b>Boundary conditions:</b> inlets 0.08 mL/min (c = 1) and 0.24 mL/min (c = 0), so fully mixed fluid has c = 0.25; outlet at zero pressure; terminal at 0.1 V against ground.</li>
-    <li data-l="zh"><b>边界条件：</b>入口 0.08 mL/min（c = 1）和 0.24 mL/min（c = 0），完全混合时 c = 0.25；出口压力为 0；电极端子 0.1 V，另一侧接地。</li>
-    <li data-l="en"><b>Mesh:</b> V1 Fine (2.48 M elements), V2 Normal (1.61 M). V2 peak velocity (70 mm/s) agrees with a separate SolidWorks Flow Simulation (≈ 69 mm/s).</li>
-    <li data-l="zh"><b>网格：</b>V1 为 Fine（248 万单元），V2 为 Normal（161 万单元）。V2 峰值速度 70 mm/s，与 SolidWorks Flow Simulation 结果（约 69 mm/s）一致。</li>
-    <li data-l="en"><b>Conductivity:</b> 1.5 S/m (saline) blended with 10⁻⁴ S/m (DI water) by local c, with c clamped to [0, 1] so numerical overshoot cannot give negative conductivity.</li>
-    <li data-l="zh"><b>电导率：</b>按局部浓度在 1.5 S/m（盐水）和 10⁻⁴ S/m（去离子水）之间插值，并把 c 限制在 [0, 1]，避免数值过冲导致电导率为负。</li>
-    <li data-l="en"><b>Mixing index:</b> cross-section data exported to MATLAB, interpolated onto a uniform grid and flow-weighted.</li>
-    <li data-l="zh"><b>混合指数：</b>截面数据导出到 MATLAB，插值到均匀网格后按流量加权计算。</li>
+    <li data-l="en">Fluid conductivities are assumed values for DI water and saline/PBS; the next step is to measure them.</li>
+    <li data-l="zh">电导率是去离子水和盐水/PBS 的假设值，下一步需要实测。</li>
+    <li data-l="en">V2 was solved on a Normal mesh only; a mesh-convergence study and the V2 pressure drop are still to do.</li>
+    <li data-l="zh">V2 只用了 Normal 网格，网格无关性验证和 V2 压降计算还没做。</li>
+    <li data-l="en">Real LNP formulation uses ethanol, whose viscosity and density differ from water. A variable-property model would show whether the herringbone still performs.</li>
+    <li data-l="zh">真实的 LNP 制备使用乙醇，黏度和密度与水不同；需要变物性模型确认人字形结构的效果是否保持。</li>
+    <li data-l="en">No experimental validation yet: fabricate V2 by soft lithography and measure impedance at the electrodes.</li>
+    <li data-l="zh">还没有实验验证：下一步用软光刻制作 V2，并测量电极阻抗。</li>
   </ul>
-  <div class="math">\[ \mathrm{MI}=1-\frac{\sigma_c}{\sqrt{\bar c\,(1-\bar c)}},\qquad \bar c=\frac{\sum u\,c}{\sum u},\qquad \sigma_c^2=\frac{\sum u\,(c-\bar c)^2}{\sum u} \]</div>
 
-  <h2><span data-l="en">Limitations</span><span data-l="zh">局限性</span></h2>
-  <ul class="prose">
-    <li data-l="en">COMSOL overestimates mixing at high Péclet number because of numerical diffusion. Particle tracking gives lower values (V1 0.06, V2 0.94), so the gap between designs holds but the absolute numbers are optimistic.</li>
-    <li data-l="zh">高 Péclet 数下 COMSOL 有数值扩散，混合指数偏高。粒子追踪结果更低（V1 0.06，V2 0.94），两种设计的差距成立，但绝对值偏乐观。</li>
-    <li data-l="en">Fluid conductivities are assumed values for DI water and saline/PBS, not measurements.</li>
-    <li data-l="zh">流体电导率是去离子水和盐水/PBS 的假设值，不是实测值。</li>
-    <li data-l="en">V2 was solved on a Normal mesh only; a mesh-convergence check is still to do.</li>
-    <li data-l="zh">V2 只用了 Normal 网格，还没做网格无关性验证。</li>
-    <li data-l="en">No experimental validation yet. Next: fabricate V2 and measure impedance at the electrodes.</li>
-    <li data-l="zh">还没有实验验证。下一步是制作 V2 并测量电极阻抗。</li>
-  </ul>
 </article>
 
 <footer><span>© 2026 Changyu Wang</span><a href="../../">wangcy0928.github.io</a></footer>
