@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Four-Wheel Wi-Fi Controlled Robot Car | Changyu Wang</title>
+<meta name="description" content="A four-wheel ESP32-S3 robot car with Wi-Fi control, per-wheel PI speed control, ToF wall following and Vive navigation (MEAM 5100).">
+<script>
+try{var t=localStorage.getItem('cw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+try{if(localStorage.getItem('cw-lang')==='zh')document.documentElement.lang='zh-CN'}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#101312; --top:#1a1d1c; --surface:#171a19; --surface-2:#212524;
+  --text:#ecefed; --muted:#b4bdb9; --soft:#828c88; --line:#2f3533;
+  --accent:#2aa3dc; --accent-warm:#f0906a; --go:#17864f; --go-line:#2fbf74; --go-hi:#20a863;
+  --good:#3fcf8e;
+  --sans:"IBM Plex Sans","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#f4f6f3; --top:#ffffff; --surface:#ffffff; --surface-2:#ecefeb;
+  --text:#151817; --muted:#4e5954; --soft:#69736e; --line:#d5dad3;
+  --accent:#006fa8; --accent-warm:#c25432; --go:#17864f; --go-line:#17864f; --go-hi:#1f9a5c; --good:#13804f;
+}}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f6f3; --top:#ffffff; --surface:#ffffff; --surface-2:#ecefeb;
+  --text:#151817; --muted:#4e5954; --soft:#69736e; --line:#d5dad3;
+  --accent:#006fa8; --accent-warm:#c25432; --go:#17864f; --go-line:#17864f; --go-hi:#1f9a5c; --good:#13804f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-warm)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);padding:1px 6px;border-radius:4px}
+
+html[lang="en"] [data-l="zh"],html[lang="zh-CN"] [data-l="en"]{display:none!important}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}
+.brand b{display:grid;place-items:center;width:34px;height:34px;background:var(--text);color:var(--bg);font-size:14px}
+.acts{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1px solid var(--accent);border-radius:8px;overflow:hidden}
+.lang button{min-width:46px;height:32px;border:0;background:transparent;color:var(--accent);cursor:pointer;font:700 14px var(--sans)}
+.lang button+button{border-left:1px solid var(--accent)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.theme{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:16px}
+
+article{width:min(980px,100%);margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.back{font-weight:700;font-size:15px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:66ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--go-line);border-radius:4px;background:var(--go);color:#f4fff8;font-weight:700;font-size:15px}
+.btns a:hover{background:var(--go-hi);color:#fff}
+.btns a.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btns a.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+h2{font-size:clamp(23px,2.6vw,30px);margin-top:26px}
+h3{font-size:19px;margin-top:6px}
+.prose{display:grid;gap:12px;color:var(--muted);max-width:70ch}
+.prose b{color:var(--text);font-weight:600}
+ul.prose{margin:0;padding-left:1.2em}
+p.prose{display:block}
+ul.prose li::marker{color:var(--accent)}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--surface);padding:14px 16px;display:grid;gap:2px;min-width:0}
+.facts span{font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.facts b{font-size:15px;font-weight:600}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+figure{margin:0;border:1px solid var(--line);background:var(--surface)}
+figure img,figure video{display:block;width:100%;height:auto}
+figure.plot img,figure.plot video{background:#fff}
+figure.demo{background:#0c0e0d}
+figure.demo video{max-height:min(78vh,720px);width:auto;max-width:100%;margin:0 auto}
+figcaption{padding:10px 14px;color:var(--soft);font-size:14px}
+.viewer{border:1px solid var(--line);background:var(--surface)}
+.viewer iframe{display:block;width:100%;height:900px;border:0;background:var(--surface)}
+.viewer .vnote{padding:10px 14px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.placeholder{display:grid;place-items:center;min-height:220px;padding:24px;text-align:center;color:var(--soft);border:1px dashed var(--line);background:var(--surface);font-size:15px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);font-weight:600;background:var(--surface-2)}
+td{color:var(--muted);background:var(--surface)}
+td.n{font-family:var(--mono);font-size:14px;text-align:right}
+th.n{text-align:right}
+tr.best td{color:var(--text);font-weight:600}
+tr.best td.n{color:var(--good)}
+tr:last-child td{border-bottom:0}
+.small{font-size:14px;color:var(--soft)}
+
+pre.flow{margin:0;overflow-x:auto;padding:18px 20px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:14px/1.55 var(--mono)}
+.diagram{border:1px solid var(--line);background:#fff;padding:20px;overflow-x:auto;min-height:120px}
+.diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.diagram .wait{color:#69736e;font-size:14px;text-align:center}
+.math{overflow-x:auto;padding:14px 18px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.mods{display:grid;gap:0;border:1px solid var(--line)}
+.mods div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.mods div:first-child{border-top:0}
+.mods code{justify-self:start}
+.mods p{color:var(--muted);font-size:15px}
+@media (max-width:640px){.mods div{grid-template-columns:1fr}}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../../"><b>CW</b>Changyu Wang</a>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+      <button type="button" id="lang-zh" data-lang="zh">中文</button>
+    </div>
+    <button class="theme" type="button" id="theme" aria-label="Toggle light and dark mode">◐</button>
+  </div>
+</header>
+
+<article>
+  <a class="back" href="../../#car"><span data-l="en">← All projects</span><span data-l="zh">← 全部项目</span></a>
+  <p class="eyebrow">2025 · MEAM 5100 · University of Pennsylvania</p>
+  <h1><span data-l="en">Four-Wheel Wi-Fi Controlled Robot Car</span><span data-l="zh">四轮 Wi-Fi 遥控机器人小车</span></h1>
+
+  <figure><img src="side.jpg" alt="Side view of the four-wheel robot car">
+    <figcaption><span data-l="en">Four-wheel Wi-Fi robot car: final hardware layout.</span><span data-l="zh">四轮 Wi-Fi 机器人小车：最终硬件布局。</span></figcaption></figure>
+
+  <!-- ============ Project Goal ============ -->
+  <h2><span data-l="en">Project Goal</span><span data-l="zh">项目目标</span></h2>
+  <p class="prose" data-l="en">Build a four-wheel embedded mobile robot that can be driven through a Wi-Fi dashboard, regulate wheel speed with encoder feedback, sense nearby obstacles with ToF sensors, and execute autonomous navigation behaviors using Vive photodiode localization.</p>
+  <p class="prose" data-l="zh">搭建一台四轮嵌入式移动机器人：可通过 Wi-Fi 控制台驾驶，用编码器反馈调节轮速，用 ToF 传感器感知周围障碍物，并借助 Vive 光电定位完成自主导航。</p>
+  <p class="prose" data-l="en">The final system supports four operating modes:</p>
+  <p class="prose" data-l="zh">最终系统支持四种工作模式：</p>
+  <ul class="prose">
+    <li data-l="en">Web manual control: browser-based speed, steering, and PID tuning.</li>
+    <li data-l="zh">网页手动控制：在浏览器中调节速度、转向和 PID 参数。</li>
+    <li data-l="en">Vive navigation: point-to-point and multi-waypoint movement using estimated pose.</li>
+    <li data-l="zh">Vive 导航：根据估计的位姿，完成点到点和多航点移动。</li>
+    <li data-l="en">Wall following: ToF-based lateral distance regulation and obstacle handling.</li>
+    <li data-l="zh">沿墙行驶：基于 ToF 的侧向距离调节与障碍处理。</li>
+    <li data-l="en">Stop/safety mode: immediate motor stop from the web interface or top-hat signal.</li>
+    <li data-l="zh">停止/安全模式：网页指令或 TopHat 信号可立即停止电机。</li>
+  </ul>
+
+  <!-- ============ Program Logic ============ -->
+  <h2><span data-l="en">Program Logic Structure</span><span data-l="zh">程序逻辑结构</span></h2>
+  <div class="diagram" data-l="en" data-mermaid="logic-en"><p class="wait">Loading diagram…</p></div>
+  <div class="diagram" data-l="zh" data-mermaid="logic-zh"><p class="wait">图表加载中…</p></div>
+
+  <!-- ============ Control Architecture ============ -->
+  <h2><span data-l="en">Control Architecture</span><span data-l="zh">控制架构</span></h2>
+  <div class="diagram" data-l="en" data-mermaid="arch-en"><p class="wait">Loading diagram…</p></div>
+  <div class="diagram" data-l="zh" data-mermaid="arch-zh"><p class="wait">图表加载中…</p></div>
+
+  <!-- ============ Core Methods ============ -->
+  <h2><span data-l="en">Core Methods</span><span data-l="zh">核心方法</span></h2>
+
+  <h3><span data-l="en">Hardware and Electrical Stack</span><span data-l="zh">硬件与电气结构</span></h3>
+  <figure><img src="top.jpg" alt="Top view of the robot car with controller, drivers and wiring">
+    <figcaption><span data-l="en">Final version top view with controller, drivers, and wiring.</span><span data-l="zh">最终版本俯视图：主控、驱动与接线。</span></figcaption></figure>
+  <ul class="prose">
+    <li data-l="en">ESP32-S3 acts as the central controller and hosts the Wi-Fi access point.</li>
+    <li data-l="zh">ESP32-S3 作为主控制器，并开启 Wi-Fi 热点。</li>
+    <li data-l="en">Four DC gear motors are driven with bidirectional PWM through high-current motor drivers.</li>
+    <li data-l="zh">四个直流减速电机通过大电流电机驱动，以双向 PWM 驱动。</li>
+    <li data-l="en">Four quadrature encoders provide per-wheel feedback through ESP32 PCNT units.</li>
+    <li data-l="zh">四个正交编码器通过 ESP32 的 PCNT 单元提供每个轮子的反馈。</li>
+    <li data-l="en">Front and left VL53L1X ToF sensors provide obstacle and wall-distance measurements.</li>
+    <li data-l="zh">前方和左侧的 VL53L1X ToF 传感器测量障碍物与墙的距离。</li>
+    <li data-l="en">Two Vive photodiodes estimate robot position and yaw for navigation.</li>
+    <li data-l="zh">两个 Vive 光电二极管估计机器人的位置和朝向，用于导航。</li>
+  </ul>
+
+  <h3><span data-l="en">Wi-Fi Dashboard and Runtime Tuning</span><span data-l="zh">Wi-Fi 控制台与在线调参</span></h3>
+  <p class="prose" data-l="en">The ESP32 runs a lightweight web server in AP mode. The browser dashboard reads back the robot's status on request and changes control parameters without reflashing firmware:</p>
+  <p class="prose" data-l="zh">ESP32 以热点（AP）模式运行一个轻量网页服务器。浏览器控制台可按需读取机器人状态，并在不重新烧录固件的情况下修改控制参数：</p>
+  <ul class="prose">
+    <li data-l="en">encoder counts, wheel speeds, ToF distances, Vive pose, and current mode</li>
+    <li data-l="zh">编码器计数、轮速、ToF 距离、Vive 位姿和当前模式</li>
+    <li data-l="en">target speed, turning command, and per-wheel PI gains</li>
+    <li data-l="zh">目标速度、转向指令和每个轮子的 PI 增益</li>
+    <li data-l="en">mode switching between WEB, NAV, WALL, and STOP</li>
+    <li data-l="zh">在 WEB、NAV、WALL、STOP 四种模式之间切换</li>
+    <li data-l="en">waypoint and task buttons through <code>/navPoint</code> and <code>/attack</code></li>
+    <li data-l="zh">通过 <code>/navPoint</code> 和 <code>/attack</code> 触发航点与任务按钮</li>
+  </ul>
+
+  <h3><span data-l="en">Wheel Speed Control</span><span data-l="zh">轮速控制</span></h3>
+  <p class="prose" data-l="en">Each wheel runs an independent PI controller. Encoder counts are sampled through PCNT, converted into wheel speed, and compared against the target speed. The controller applies deadband handling, integral limiting, and minimum PWM compensation so the robot can start from static friction and keep low-speed motion stable.</p>
+  <p class="prose" data-l="zh">每个轮子运行一个独立的 PI 控制器。通过 PCNT 采样编码器计数，换算成轮速，再与目标转速比较。控制器带有死区处理、积分限幅和最小 PWM 补偿，使机器人能克服静摩擦起步，并在低速时保持平稳。</p>
+  <div class="diagram" data-l="en" data-mermaid="loop-en"><p class="wait">Loading diagram…</p></div>
+  <div class="diagram" data-l="zh" data-mermaid="loop-zh"><p class="wait">图表加载中…</p></div>
+
+  <h3><span data-l="en">ToF Wall Following</span><span data-l="zh">ToF 沿墙行驶</span></h3>
+  <p class="prose" data-l="en">The wall-following mode uses the left ToF sensor as the lateral error signal and the front ToF sensor as a blockage detector. When the path is clear, the controller adjusts turning based on distance error and error change. When the front distance drops below 170 mm, the robot stops and turns in place until the path is clear.</p>
+  <p class="prose" data-l="zh">沿墙模式把左侧 ToF 作为侧向误差信号，前方 ToF 作为阻挡检测。前方畅通时，控制器根据距离误差及其变化量调整转向。前方距离小于 170 mm 时，机器人停止前进并原地转向，直到前方畅通。</p>
+
+  <h3><span data-l="en">Vive Navigation</span><span data-l="zh">Vive 导航</span></h3>
+  <p class="prose" data-l="en">The navigation mode uses two Vive receivers to estimate x/y position and yaw. The firmware filters recent Vive readings, rejects large jumps, computes the direction to the target waypoint, and drives with distance and heading feedback. Multi-stage waypoint routes are handled by advancing to the next target after the current point is reached.</p>
+  <p class="prose" data-l="zh">导航模式用两个 Vive 接收器估计 x/y 位置和朝向。固件对最近的 Vive 读数滤波、剔除大幅跳变，计算指向目标航点的方向，再根据距离和朝向反馈行驶。多段航点路线的处理方式是：到达当前点后切换到下一个目标。</p>
+
+  <!-- ============ Modules ============ -->
+  <h2><span data-l="en">Implementation Modules</span><span data-l="zh">代码模块</span></h2>
+  <ul class="prose">
+    <li data-l="en"><code>setupWiFiAndWeb()</code>: creates the ESP32 access point and registers dashboard/control routes.</li>
+    <li data-l="zh"><code>setupWiFiAndWeb()</code>：创建 ESP32 热点，注册控制台与控制接口。</li>
+    <li data-l="en"><code>handleStatus()</code> and <code>handleSet()</code>: return a JSON status snapshot and receive runtime tuning commands.</li>
+    <li data-l="zh"><code>handleStatus()</code> 和 <code>handleSet()</code>：返回 JSON 状态快照，接收在线调参指令。</li>
+    <li data-l="en"><code>setupEncoders()</code> / <code>readEncoders()</code>: configure four PCNT counters and read wheel feedback.</li>
+    <li data-l="zh"><code>setupEncoders()</code> / <code>readEncoders()</code>：配置 4 个 PCNT 计数器并读取轮子反馈。</li>
+    <li data-l="en"><code>updatePID()</code>: runs the four wheel-speed PI loops at a fixed update interval.</li>
+    <li data-l="zh"><code>updatePID()</code>：以固定周期运行 4 个轮速 PI 环。</li>
+    <li data-l="en"><code>wallFollow()</code>: converts ToF distance error into turn commands.</li>
+    <li data-l="zh"><code>wallFollow()</code>：把 ToF 距离误差转换成转向指令。</li>
+    <li data-l="en"><code>updateVivePose()</code> and <code>navigateToTarget()</code>: estimate pose and drive toward waypoint targets.</li>
+    <li data-l="zh"><code>updateVivePose()</code> 和 <code>navigateToTarget()</code>：估计位姿并驶向航点目标。</li>
+    <li data-l="en"><code>loop()</code>: schedules web handling, PID updates, sensor reads, and mode-specific behavior.</li>
+    <li data-l="zh"><code>loop()</code>：调度网页处理、PID 更新、传感器读取和各模式的行为。</li>
+  </ul>
+</article>
+
+
+
+<footer><span>© 2026 Changyu Wang</span><a href="../../">wangcy0928.github.io</a></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){root.lang=l==='zh'?'zh-CN':'en';try{localStorage.setItem('cw-lang',l)}catch(e){}
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))})}
+  setLang(root.lang==='zh-CN'?'zh':'en');
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  document.getElementById('theme').addEventListener('click',function(){
+    var cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+    root.dataset.theme=cur==='light'?'dark':'light';try{localStorage.setItem('cw-theme',root.dataset.theme)}catch(e){}
+  });
+})();
+</script>
+
+<script type="text/plain" id="logic-en">
+flowchart TD
+    A["ESP32-S3 boot"] --> B["Initialize hardware<br/>Vive, servo, motors, encoders, ToF"]
+    B --> C["Start Wi-Fi AP<br/>and HTTP dashboard"]
+    C --> D["Main loop scheduler"]
+    D --> E["Handle web requests<br/>/status, /set, /navPoint, /attack"]
+    D --> F["Read sensors<br/>ToF + Vive + encoders"]
+    D --> G["Run control update<br/>every 20 ms"]
+    F --> F1["Estimate wheel speed<br/>from PCNT counters"]
+    F --> F2["Estimate pose<br/>from dual Vive receivers"]
+    F --> F3["Measure distance<br/>front + left ToF"]
+    G --> H{"Selected mode"}
+    H -- WEB --> I["Dashboard speed/turn command"]
+    H -- VIVE_NAV --> J["Point or multi-waypoint navigation"]
+    H -- WALLFOLLOW --> K["ToF wall-follow controller"]
+    H -- STOP --> L["Stop motors<br/>reset targets"]
+    I --> N["Skid-steer left/right targets"]
+    J --> N
+    K --> N
+    N --> P["Four independent PI wheel loops"]
+    F1 --> P
+    P --> Q["MCPWM motor output"]
+</script>
+<script type="text/plain" id="logic-zh">
+flowchart TD
+    A["ESP32-S3 启动"] --> B["初始化硬件<br/>Vive、舵机、电机、编码器、ToF"]
+    B --> C["开启 Wi-Fi 热点<br/>与 HTTP 控制台"]
+    C --> D["主循环调度"]
+    D --> E["处理网页请求<br/>/status、/set、/navPoint、/attack"]
+    D --> F["读取传感器<br/>ToF + Vive + 编码器"]
+    D --> G["每 20 ms<br/>执行一次控制更新"]
+    F --> F1["由 PCNT 计数<br/>估计轮速"]
+    F --> F2["由两个 Vive 接收器<br/>估计位姿"]
+    F --> F3["测量距离<br/>前方 + 左侧 ToF"]
+    G --> H{"当前模式"}
+    H -- WEB --> I["控制台速度/转向指令"]
+    H -- VIVE_NAV --> J["单点或多航点导航"]
+    H -- WALLFOLLOW --> K["ToF 沿墙控制器"]
+    H -- STOP --> L["停止电机<br/>清零目标"]
+    I --> N["差速转向：左/右轮目标"]
+    J --> N
+    K --> N
+    N --> P["4 个独立的轮速 PI 环"]
+    F1 --> P
+    P --> Q["MCPWM 电机输出"]
+</script>
+<script type="text/plain" id="arch-en">
+flowchart TD
+    A["Browser dashboard<br/>status readout + tuning + mode selection"] --> B["ESP32 WebServer<br/>/status /set /navPoint /attack"]
+    B --> C["Mode manager"]
+    subgraph FB["Feedback Inputs"]
+      V["Dual Vive photodiodes"]
+      T["Front + left VL53L1X ToF"]
+      E["Four quadrature encoders<br/>PCNT counters"]
+    end
+    V --> P["Filtered x, y, yaw pose"]
+    T --> W["Wall-distance and obstacle feedback"]
+    C --> M1["WEB manual command"]
+    C --> M2["Vive waypoint navigation"]
+    C --> M3["ToF wall-following"]
+    P --> M2
+    W --> M3
+    M1 --> F["forward/turn command"]
+    M2 --> F
+    M3 --> F
+    F --> LR["Left/right wheel targets"]
+    E --> S["Wheel speed estimation"]
+    LR --> PI["Independent PI controller<br/>for FL, FR, BL, BR"]
+    S --> PI
+    PI --> D["MCPWM bidirectional drive"]
+    D --> MO["Four DC gear motors"]
+</script>
+<script type="text/plain" id="arch-zh">
+flowchart TD
+    A["浏览器控制台<br/>状态读取 + 调参 + 模式选择"] --> B["ESP32 网页服务器<br/>/status /set /navPoint /attack"]
+    B --> C["模式管理"]
+    subgraph FB["反馈输入"]
+      V["两个 Vive 光电二极管"]
+      T["前方 + 左侧 VL53L1X ToF"]
+      E["4 个正交编码器<br/>PCNT 计数"]
+    end
+    V --> P["滤波后的 x、y、朝向"]
+    T --> W["墙距与障碍反馈"]
+    C --> M1["WEB 手动指令"]
+    C --> M2["Vive 航点导航"]
+    C --> M3["ToF 沿墙行驶"]
+    P --> M2
+    W --> M3
+    M1 --> F["前进/转向指令"]
+    M2 --> F
+    M3 --> F
+    F --> LR["左/右轮目标转速"]
+    E --> S["轮速估计"]
+    LR --> PI["独立 PI 控制器<br/>FL、FR、BL、BR"]
+    S --> PI
+    PI --> D["MCPWM 双向驱动"]
+    D --> MO["4 个直流减速电机"]
+</script>
+<script type="text/plain" id="loop-en">
+flowchart LR
+    A["PCNT encoder count"] --> B["Speed estimate"]
+    C["Target wheel speed"] --> D["PI controller"]
+    B --> D
+    D --> E["PWM command"] --> F["Motor driver"] --> G["Wheel motion"]
+    G --> A
+</script>
+<script type="text/plain" id="loop-zh">
+flowchart LR
+    A["PCNT 编码器计数"] --> B["轮速估计"]
+    C["目标轮速"] --> D["PI 控制器"]
+    B --> D
+    D --> E["PWM 指令"] --> F["电机驱动"] --> G["车轮转动"]
+    G --> A
+</script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+mermaid.initialize({startOnLoad:false,theme:"default",securityLevel:"strict",fontFamily:'"IBM Plex Sans","Noto Sans SC",sans-serif',flowchart:{nodeSpacing:40,rankSpacing:50,htmlLabels:true}});
+const boxes=document.querySelectorAll("[data-mermaid]");
+for(const box of boxes){
+  const id=box.dataset.mermaid;
+  const code=document.getElementById(id).textContent;
+  try{const {svg}=await mermaid.render("m-"+id,code);box.innerHTML=svg;}
+  catch(e){box.innerHTML='<p class="wait">'+(box.dataset.l==="zh"?"图表加载失败，请刷新页面。":"The diagram failed to load. Refresh the page to try again.")+'</p>';}
+}
+</script>
+</body>
+</html>
