@@ -206,6 +206,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
     <li data-l="en">waypoint and task buttons through <code>/navPoint</code> and <code>/attack</code></li>
     <li data-l="zh">通过 <code>/navPoint</code> 和 <code>/attack</code> 触发航点与任务按钮</li>
   </ul>
+  <figure><img src="control-page.jpg" alt="The robot's browser control page">
+    <figcaption><span data-l="en">The control page served by the ESP32: mode switching, preset routes, per-wheel PI gains, status readout and joystick.</span><span data-l="zh">ESP32 提供的控制网页：模式切换、预设路线、各轮 PI 参数、状态读取和摇杆。</span></figcaption></figure>
 
   <h3><span data-l="en">Wheel Speed Control</span><span data-l="zh">轮速控制</span></h3>
   <p class="prose" data-l="en">Each wheel runs an independent PI controller. Encoder counts are sampled through PCNT, converted into wheel speed, and compared against the target speed. The controller applies deadband handling, integral limiting, and minimum PWM compensation so the robot can start from static friction and keep low-speed motion stable.</p>
