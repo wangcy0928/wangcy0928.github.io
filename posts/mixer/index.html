@@ -162,6 +162,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
 .steps li.hit span.r{color:var(--accent-warm)}
 @media (max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.two figure,.fab figure{margin:0}
+.two img,.two video{width:100%;display:block;background:#fff;border:1px solid var(--line)}
+.fab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fab img{width:100%;display:block;border:1px solid var(--line)}
+.fab figcaption b{color:var(--text);display:block;font-size:14.5px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.fab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -183,8 +190,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
   <p class="lede" data-l="en">A PDMS-on-glass passive micromixer with on-chip Ti/Au electrodes that read mixing quality as electrical resistance. I took it from concept to a fabrication-ready design. My own simulation showed the first design did not mix, so I traced the cause, redesigned it as a staggered herringbone mixer, and verified the redesign with an independent COMSOL model: outlet mixing index rose from 0.15 to 0.98.</p>
   <p class="lede" data-l="zh">一个 PDMS 键合玻璃的被动微混合器，出口处的 Ti/Au 电极通过电阻判断混合程度。我把它从概念做到可制造的设计。自己做的仿真显示第一版混不匀，于是追查原因，改为错位人字形凹槽结构，并用独立的 COMSOL 模型验证：出口混合指数从 0.15 提高到 0.98。</p>
 
-  <figure class="plot"><img src="sections.png" alt="Eight V2 cross-sections, one per herringbone cycle, showing the two streams being folded together" loading="lazy">
-    <figcaption><span data-l="en">Redesigned mixer (V2): cross-sections after 0 to 7 herringbone cycles. Red = stream 1, blue = stream 2; uniform colour means mixed.</span><span data-l="zh">改进后的混合器（V2）在 0–7 个人字形周期后的截面浓度。红色为流体 1，蓝色为流体 2，颜色均匀表示混合完成。</span></figcaption></figure>
+  <figure class="plot"><img src="concept.jpg" alt="CAD concept of the device: two inlets, a mixing section, guide fins and a pair of gold electrodes on a glass slide under a PDMS block">
+    <figcaption><span data-l="en">The device concept (my CAD): organic and aqueous phases enter, are mixed (1), the flow is straightened by guide fins (2), and Ti/Au electrodes check the mixing (3).</span><span data-l="zh">器件概念（我做的 CAD）：有机相和水相进入，经过混合段（1），导流鳍把流动理顺（2），Ti/Au 电极检查混合效果（3）。</span></figcaption></figure>
 
   <div class="facts">
     <div><span><span data-l="en">My part</span><span data-l="zh">负责部分</span></span><b><span data-l="en">Mechanism, CAD & mold, CFD, redesign</span><span data-l="zh">机理、CAD 与模具、CFD、改进设计</span></b></div>
@@ -196,7 +203,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
   <h2 id="glance"><span data-l="en">The project in six steps</span><span data-l="zh">项目全过程（六步）</span></h2>
   <ol class="steps">
     <li><b><span data-l="en">Concept and mechanism</span><span data-l="zh">概念与机理</span></b><span class="r"><span data-l="en">Passive mixer + on-chip electrodes for LNP formulation. Flow in a channel this small is smooth and layered, so the channel shape itself has to do the mixing.</span><span data-l="zh">用于 LNP 制备的被动混合器 + 片上电极。这么小的通道里流动是平稳分层的，只能靠通道结构本身来混合。</span></span></li>
-    <li><b><span data-l="en">Design for fabrication</span><span data-l="zh">面向制造的设计</span></b><span class="r"><span data-l="en">Parametric CAD and a 3D-printable casting mold for a PDMS-on-glass device.</span><span data-l="zh">参数化 CAD 和可 3D 打印的浇注模具，用于 PDMS–玻璃器件。</span></span></li>
+    <li><b><span data-l="en">Design for fabrication</span><span data-l="zh">面向制造的设计</span></b><span class="r"><span data-l="en">Parametric CAD, a 3D-printable casting mold and a 4-step PDMS–glass process.</span><span data-l="zh">参数化 CAD、可 3D 打印的浇注模具和 4 步 PDMS–玻璃工艺。</span></span></li>
     <li class="hit"><b><span data-l="en">Simulation finds a problem</span><span data-l="zh">仿真发现问题</span></b><span class="r"><span data-l="en">The original design mixes no better than an empty channel: MI ≈ 0.06.</span><span data-l="zh">原设计的混合效果和空通道一样：MI ≈ 0.06。</span></span></li>
     <li><b><span data-l="en">Root cause</span><span data-l="zh">找到根本原因</span></b><span class="r"><span data-l="en">Three quantitative reasons: symmetric layout, creeping flow around pillars, diffusion 12× too short.</span><span data-l="zh">三个定量原因：结构对称、柱周围为蠕动流、扩散距离差 12 倍。</span></span></li>
     <li><b><span data-l="en">Redesign</span><span data-l="zh">重新设计</span></b><span class="r"><span data-l="en">Staggered herringbone grooves, sized by scaling law (~30 mm predicted) and confirmed by CFD (33 mm).</span><span data-l="zh">错位人字形凹槽，按标度律预估约 30 mm，CFD 验证为 33 mm。</span></span></li>
@@ -207,51 +214,91 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
 
   <h2 id="bg"><span data-l="en">Background: why mixing speed matters</span><span data-l="zh">背景：为什么混合速度很重要</span></h2>
 
-  <p class="prose" data-l="en">Lipid nanoparticles, the carriers in mRNA vaccines, form when lipids dissolved in ethanol meet an aqueous buffer. If the two streams mix faster than the lipids self-assemble, the particles come out small and uniform; slow mixing gives large, scattered sizes. Microfluidic channels give that control, but at this scale flow is laminar, so the streams slide past each other instead of stirring.</p>
-  <p class="prose" data-l="zh">脂质纳米颗粒（mRNA 疫苗的递送载体）是在溶于乙醇的脂质与水相缓冲液相遇时形成的。如果两股流体的混合快于脂质自组装，颗粒就小而均匀；混合慢则粒径大、分布宽。微流控通道可以精确控制这一过程，但在这个尺度下流动是层流，两股流体只会并排流动，不会自然搅混。</p>
+  <p class="prose" data-l="en">Lipid nanoparticles (the carriers in mRNA vaccines) and polymer nanoparticles for chemotherapy form when a lipid or polymer dissolved in ethanol meets an aqueous phase. Mixed by stirring in a beaker, the particles come out large and uneven. Mixed within milliseconds in a microchannel, they come out small and uniform: Belliveau et al. (2012) reached a polydispersity index of about 0.02 with almost all of the cargo encapsulated.</p>
+  <p class="prose" data-l="zh">脂质纳米颗粒（mRNA 疫苗的递送载体）和用于化疗的聚合物纳米颗粒，都是在溶于乙醇的脂质或聚合物遇到水相时形成的。在烧杯里搅拌混合，颗粒大且不均匀；在微通道里毫秒级混合，颗粒小而均匀：Belliveau 等（2012）做到了约 0.02 的多分散指数，药物几乎全部被包裹。</p>
 
-  <div class="calc">
-    <div><b>Re ≈ 13</b><span><span data-l="en">Laminar: no turbulence to help</span><span data-l="zh">层流，没有湍流帮忙</span></span></div>
-    <div><b>Pe ≈ 10⁴</b><span><span data-l="en">Convection beats diffusion 10,000 : 1</span><span data-l="zh">对流比扩散快约 1 万倍</span></span></div>
-    <div><b>~90 s vs ~1 s</b><span><span data-l="en">Diffusion time across the stream vs time spent in the mixer</span><span data-l="zh">跨流体扩散所需时间 vs 在混合器中的停留时间</span></span></div>
-  </div>
-  <p class="prose" data-l="en">So the channel itself has to fold the two streams together. The project goal: a passive mixer with no moving parts, plus electrodes that confirm on the chip that mixing actually happened.</p>
-  <p class="prose" data-l="zh">所以必须靠通道结构把两股流体折叠在一起。项目目标：一个没有运动部件的被动混合器，再加上能在片上确认确实混匀的电极。</p>
+  <p class="prose" data-l="en">Two gaps remain. Fast passive mixers have no built-in check that mixing actually worked, so quality is verified offline under a microscope. Active mixers, such as acoustic ones, need bulky drivers. The goal was a small device that mixes with no actuator and checks its own mixing, so a hospital pharmacy could prepare a patient-specific dose on demand.</p>
+  <p class="prose" data-l="zh">但还有两个缺口：快速的被动混合器没有内置检测，混合是否合格只能离线用显微镜检查；主动混合器（如声学混合）需要笨重的驱动设备。目标是做一个小器件，不用驱动器就能混合，并能自己检查混合效果，让医院药房可以按需为病人现场配制个性化剂量。</p>
 
-  <p class="small"><span data-l="en">Estimates for the V2 channel at 0.32 mL/min total, D ≈ 10⁻⁹ m²/s for small solutes.</span><span data-l="zh">按 V2 通道、总流量 0.32 mL/min、小分子扩散系数 D ≈ 10⁻⁹ m²/s 估算。</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th><span data-l="en">Bulk stirring</span><span data-l="zh">烧杯搅拌</span></th><th><span data-l="en">Herringbone mixer</span><span data-l="zh">人字形混合器</span></th><th><span data-l="en">Acoustic mixer</span><span data-l="zh">声学混合器</span></th><th><span data-l="en">This device</span><span data-l="zh">本器件</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-l="en">Particle uniformity</span><span data-l="zh">颗粒均匀性</span></td><td><span data-l="en">Poor</span><span data-l="zh">差</span></td><td><span data-l="en">Good</span><span data-l="zh">好</span></td><td><span data-l="en">Good</span><span data-l="zh">好</span></td><td><span data-l="en">Good (target)</span><span data-l="zh">好（目标）</span></td></tr>
+      <tr><td><span data-l="en">Mixing actuator</span><span data-l="zh">混合驱动</span></td><td><span data-l="en">Stirrer</span><span data-l="zh">搅拌器</span></td><td><span data-l="en">None</span><span data-l="zh">无</span></td><td><span data-l="en">Piezo + amplifier</span><span data-l="zh">压电 + 功放</span></td><td><span data-l="en">None</span><span data-l="zh">无</span></td></tr>
+      <tr class="best"><td><span data-l="en">Inline quality check</span><span data-l="zh">在线质量检测</span></td><td><span data-l="en">No</span><span data-l="zh">无</span></td><td><span data-l="en">No</span><span data-l="zh">无</span></td><td><span data-l="en">No</span><span data-l="zh">无</span></td><td><span data-l="en">Yes, impedance</span><span data-l="zh">有，阻抗</span></td></tr>
+    </tbody></table></div>
 
-  <h2 id="s1"><span data-l="en">Step 1 · Concept and mechanism</span><span data-l="zh">第一步 · 概念与机理</span></h2>
+  <h2 id="s1"><span data-l="en">Step 1 · Concept and original design</span><span data-l="zh">第一步 · 概念与初始设计</span></h2>
 
-  <p class="prose" data-l="en">The device combines two parts on one PDMS-on-glass chip: a passive mixing section (staggered teardrop pillars with guide fins), and a pair of coplanar Ti/Au electrodes after it. The two inlet liquids differ in conductivity, so the electrode impedance shows whether the outlet stream is uniform. Mixing can then be checked inline, without dyes or a microscope.</p>
-  <p class="prose" data-l="zh">器件把两部分集成在同一块 PDMS–玻璃芯片上：被动混合段（错位水滴形柱加导流鳍），以及其后的一对共面 Ti/Au 电极。两种入口液体电导率不同，电极阻抗就能反映出口流体是否均匀，从而无需染料和显微镜就能在线检查混合效果。</p>
+  <p class="prose" data-l="en">The device has three stages on one PDMS-on-glass chip. <b>Mix:</b> staggered teardrop pillars hang from the channel ceiling. <b>Stabilize:</b> three full-height guide fins straighten the flow so the electrode signal is steady. <b>Sense:</b> coplanar Ti/Au electrodes (20 nm / 500 nm, 200 µm gap) read impedance. The two inlet liquids differ in conductivity, so a uniform outlet stream gives a steady reading.</p>
+  <p class="prose" data-l="zh">器件在一块 PDMS–玻璃芯片上分三段。<b>混合：</b>错位排列的水滴形柱从通道顶部垂下。<b>稳流：</b>三片全高导流鳍把流动理顺，让电极信号稳定。<b>检测：</b>共面 Ti/Au 电极（20 nm / 500 nm，间隙 200 µm）读取阻抗。两种入口液体电导率不同，出口流体均匀时读数稳定。</p>
 
-  <p class="prose" data-l="en">I wrote the mechanism analysis. In a channel this small the flow is laminar (Re &lt; 100): the two liquids flow side by side in smooth layers, with no turbulence to stir them. The structures in the channel therefore have to stretch and fold the two layers over each other again and again, like kneading dough, until the layers are thin enough for diffusion to finish the job.</p>
-  <p class="prose" data-l="zh">我负责机理分析。这么小的通道里流动是层流（Re &lt; 100）：两种液体分层并排流动，没有湍流来搅拌。所以必须靠通道里的结构把两层液体反复拉伸、折叠，像揉面一样，直到每层足够薄，再由扩散完成最后的混合。</p>
+  <p class="prose" data-l="en">Why teardrops instead of the well-known herringbone grooves? Recessed grooves leave slow "dead zones" where newly formed particles can collect and clog the channel. A streamlined teardrop keeps the flow attached, so the design traded a proven mixer for lower fouling risk.</p>
+  <p class="prose" data-l="zh">为什么用水滴柱，而不用经典的人字形凹槽？因为凹槽内部有流速很慢的"死区"，刚形成的颗粒容易在里面堆积、堵塞通道；流线型水滴柱让流动贴着表面走，风险更低。也就是说，初始设计用一个已被验证的混合结构换来了更低的堵塞风险。</p>
+
+  <p class="prose" data-l="en">I wrote the mechanism analysis. In a channel this small the flow is laminar (Re ≈ 6): the two liquids flow side by side in smooth layers, with no turbulence to stir them. The structures in the channel therefore have to stretch and fold the two layers over each other again and again, like kneading dough, until the layers are thin enough for diffusion to finish the job. Hand calculations gave a pressure drop of only 26 Pa, thousands of times below what a plasma-bonded PDMS–glass seal can hold.</p>
+  <p class="prose" data-l="zh">我负责机理分析。这么小的通道里流动是层流（Re ≈ 6）：两种液体分层并排流动，没有湍流来搅拌。所以必须靠通道里的结构把两层液体反复拉伸、折叠，像揉面一样，直到每层足够薄，再由扩散完成最后的混合。手算的压降只有 26 Pa，比等离子键合的 PDMS–玻璃密封能承受的压力低几千倍。</p>
+
 
   <h2 id="s2"><span data-l="en">Step 2 · Design for fabrication</span><span data-l="zh">第二步 · 面向制造的设计</span></h2>
 
-  <p class="prose" data-l="en">Following the TA’s advice on process, the device uses a glass substrate carrying the photolithographically patterned Ti/Au electrodes, with the channel layer cast in PDMS on top. To make the mold printable on a resin 3D printer, I scaled the channel to 1.2 × 0.4 mm and built the device and its casting mold as parametric CadQuery models, with 1.5 mm mold walls and posts for the ports. The TA could then cast the PDMS from my mold.</p>
-  <p class="prose" data-l="zh">按照助教对工艺的建议，器件以玻璃为基底，Ti/Au 电极用光刻图形化，上层通道用 PDMS 浇注。为了让模具能用树脂 3D 打印机制作，我把通道放大到 1.2 × 0.4 mm，并用 CadQuery 把器件和浇注模具都做成参数化模型（模具壁厚 1.5 mm，带进出口立柱），助教可直接用我的模具浇注 PDMS。</p>
+  <p class="prose" data-l="en">Following the TA’s advice on process, the channel is cast in PDMS and bonded to a glass slide carrying the electrodes. To prototype quickly without a cleanroom SU-8 mold, I sized the channel (1.2 × 0.4 mm) for a ~50 µm resin 3D printer and built the device and its casting mold as parametric CadQuery models: 1.5 mm walls, drafted posts that form the ports, and a slab that fits a standard 75 × 25 mm slide. The TA could cast the PDMS straight from my mold.</p>
+  <p class="prose" data-l="zh">按照助教对工艺的建议，通道用 PDMS 浇注，再与带电极的玻璃片键合。为了不依赖洁净室 SU-8 模具、快速做出原型，我把通道（1.2 × 0.4 mm）按约 50 µm 精度的树脂 3D 打印机来设计，并用 CadQuery 把器件和浇注模具都做成参数化模型：1.5 mm 壁厚、带拔模角的立柱直接形成进出口，PDMS 块尺寸适配标准 75 × 25 mm 玻璃片。助教可以直接用我的模具浇注 PDMS。</p>
+
+  <div class="two">
+    <figure><img src="mold_cad.jpg" alt="CAD render of the 3D-printable casting mold" loading="lazy"><figcaption><span data-l="en">Casting mold (CAD)</span><span data-l="zh">浇注模具（CAD）</span></figcaption></figure>
+    <figure><img src="device_cad.jpg" alt="CAD render of the PDMS block bonded on a glass slide with gold electrode pads" loading="lazy"><figcaption><span data-l="en">PDMS block on the electrode slide (CAD)</span><span data-l="zh">PDMS 块与电极玻璃片（CAD）</span></figcaption></figure>
+  </div>
+  <div class="fab">
+    <figure><img src="fab1.png" alt="Resin mold step" loading="lazy"><figcaption><b><span data-l="en">1 · Print mold</span><span data-l="zh">1 · 打印模具</span></b><span data-l="en">SLA resin, UV cure, bake and silane coat</span><span data-l="zh">SLA 树脂，UV 固化、烘烤、硅烷化</span></figcaption></figure>
+    <figure><img src="fab2.png" alt="PDMS casting step" loading="lazy"><figcaption><b><span data-l="en">2 · Cast PDMS</span><span data-l="zh">2 · 浇注 PDMS</span></b><span data-l="en">Sylgard 184 10:1, cured at 65–80 °C</span><span data-l="zh">Sylgard 184，10:1，65–80 °C 固化</span></figcaption></figure>
+    <figure><img src="fab3.png" alt="Electrode patterning step" loading="lazy"><figcaption><b><span data-l="en">3 · Pattern electrodes</span><span data-l="zh">3 · 制作电极</span></b><span data-l="en">Photolithography, e-beam Ti/Au, lift-off</span><span data-l="zh">光刻、电子束蒸镀 Ti/Au、剥离</span></figcaption></figure>
+    <figure><img src="fab4.png" alt="Plasma bonding step" loading="lazy"><figcaption><b><span data-l="en">4 · Bond</span><span data-l="zh">4 · 键合</span></b><span data-l="en">O₂ plasma, align electrodes 4 mm after the fins</span><span data-l="zh">O₂ 等离子处理，电极对准导流鳍后 4 mm</span></figcaption></figure>
+  </div>
 
   <h2 id="s3"><span data-l="en">Step 3 · Simulation finds a problem</span><span data-l="zh">第三步 · 仿真发现问题</span></h2>
 
-  <p class="prose" data-l="en">Before trusting the design, I simulated it with an in-house 3D lattice-Boltzmann flow solver plus particle tracking. At the electrodes the mixing index was only 0.06, the same as an empty channel with no pillars (0.056). I then varied the obstacle: circular pillars gave the same result, and tilting the teardrops 30° raised MI only to 0.09. More of the same geometry was not going to help.</p>
-  <p class="prose" data-l="zh">在相信这个设计之前，我先用自编的三维格子玻尔兹曼流动求解器加粒子追踪进行仿真。电极处的混合指数只有 0.06，和完全没有柱子的空通道（0.056）一样。我又改变障碍物形状：圆柱结果相同，把水滴柱倾斜 30° 也只提高到 0.09。说明在原结构上修修补补没有用。</p>
+  <p class="prose" data-l="en">Before trusting the design, I checked it in simulation. A SolidWorks Flow Simulation confirmed the flow field and flow balance (0.08 + 0.24 = 0.32 mL/min). Velocity alone cannot show mixing, so I then ran an in-house 3D lattice-Boltzmann solver with particle tracking.</p>
+  <p class="prose" data-l="zh">在相信这个设计之前，我先用仿真检查。SolidWorks Flow Simulation 确认了流场和流量平衡（0.08 + 0.24 = 0.32 mL/min）。但速度场看不出混合效果，于是我又用自编的三维格子玻尔兹曼求解器加粒子追踪进行仿真。</p>
+
+  <div class="two">
+    <figure><video src="v1_expected.mp4" poster="v1_expected.jpg" autoplay muted loop playsinline aria-label="Expected behaviour: the fluid is folded at every pillar column"></video><figcaption><span data-l="en">What we expected: the streams fold at every pillar column.</span><span data-l="zh">预期：每经过一列微柱，流体就被折叠一次。</span></figcaption></figure>
+    <figure><video src="v1_actual.mp4" poster="v1_actual.jpg" autoplay muted loop playsinline aria-label="Simulated behaviour: the two streams stay side by side"></video><figcaption><span data-l="en">What the simulation showed: they stay side by side.</span><span data-l="zh">仿真结果：两股流体一直并排流动。</span></figcaption></figure>
+  </div>
+  <figure class="plot" style="max-width:760px"><img src="v1_mi_pillars.png" alt="Mixing index along the original channel for an empty channel, circular pillars, teardrop pillars and tilted teardrops" loading="lazy"><figcaption><span data-l="en">Mixing index along the original channel. Teardrop pillars (0.055) perform the same as an empty channel (0.056); tilting them 30° reaches only 0.09.</span><span data-l="zh">原通道沿程混合指数。水滴柱（0.055）和空通道（0.056）一样；倾斜 30° 也只到 0.09。</span></figcaption></figure>
+  <p class="prose" data-l="en">At the electrodes the mixing index was only 0.06. Circular pillars gave the same result, and tilting the teardrops 30° raised it only to 0.09. More of the same geometry was not going to help.</p>
+  <p class="prose" data-l="zh">电极处的混合指数只有 0.06；换成圆柱结果相同，把水滴柱倾斜 30° 也只提高到 0.09。在原结构上修修补补没有用。</p>
+
 
   <h2 id="s4"><span data-l="en">Step 4 · Root cause: three reasons, with numbers</span><span data-l="zh">第四步 · 根本原因：三个定量原因</span></h2>
 
+  <div class="two">
+    <figure><img src="v1_sections_pt.jpg" alt="Particle cross-sections along the original channel; the red-blue boundary stays at the centre" loading="lazy"><figcaption><span data-l="en">Cross-sections along the channel: the interface never leaves the centre line.</span><span data-l="zh">沿通道的截面：界面始终停在中心线。</span></figcaption></figure>
+    <figure><img src="v1_secondary_pt.png" alt="Secondary flow in one cross-section, mirror-symmetric about the centre" loading="lazy"><figcaption><span data-l="en">Secondary flow: mirror-image vortices cancel at the centre. Net cross-flow 0.000 mm/s; mean sideways speed only 3% of the main flow.</span><span data-l="zh">二次流：左右镜像的涡在中心处抵消。穿过中心线的净流量为 0.000 mm/s，平均横向流速只有主流的 3%。</span></figcaption></figure>
+  </div>
   <div class="calc">
     <div><b>v = 0 at y = 0</b><span><span data-l="en">Mirror-symmetric layout: the vortices on each side cancel, so no fluid crosses the centre line where the interface sits.</span><span data-l="zh">结构左右镜像对称，两侧的涡相互抵消，界面所在的中心线上没有任何流体穿过。</span></span></div>
     <div><b>Re<sub>p</sub> ≈ 2</b><span><span data-l="en">Creeping flow around each pillar: streamlines split and rejoin with no wake. The pillars also fill only the top 25% of the height.</span><span data-l="zh">柱周围是蠕动流，流线分开后又原样汇合，不产生尾涡；而且柱子只占通道顶部 25% 的高度。</span></span></div>
     <div><b>50 µm vs 600 µm</b><span><span data-l="en">Diffusion distance in the 1.4 s residence time vs the half-width to cross. Diffusion alone would need about 15 m of channel.</span><span data-l="zh">1.4 s 停留时间内的扩散距离 vs 需要跨越的半宽。只靠扩散需要约 15 m 长的通道。</span></span></div>
   </div>
-  <p class="prose" data-l="en">Conclusion: adding obstacles does not help. The cross-flow has to be asymmetric so that it carries fluid across the interface and folds it repeatedly, which cuts the required length from growing with Pe to growing with ln(Pe) (Stroock et al., 2002).</p>
-  <p class="prose" data-l="zh">结论：增加障碍物没用，必须让横向流动不对称，把流体带过界面并反复折叠，这样所需长度从随 Pe 线性增长变为随 ln(Pe) 增长（Stroock 等，2002）。</p>
+  <p class="prose" data-l="en">Conclusion: adding obstacles does not help. The cross-flow has to be asymmetric so that it carries fluid across the interface and folds it repeatedly.</p>
+  <p class="prose" data-l="zh">结论：增加障碍物没用，必须让横向流动不对称，把流体带过界面并反复折叠。</p>
 
   <h2 id="design"><span data-l="en">Step 5 · Redesign: decisions and reasons</span><span data-l="zh">第五步 · 改进设计：决策与依据</span></h2>
 
-  <p class="prose" data-l="en">Before building anything, I estimated the new mixer from the Stroock scaling law: about 30 mm to reach 90% mixing at 0.6 mm width. The CFD of the final geometry then gave 33 mm, so the estimate and the simulation agree within about 10%.</p>
-  <p class="prose" data-l="zh">动手之前，我先用 Stroock 标度律估算：0.6 mm 宽的通道约需 30 mm 达到 90% 混合；最终几何的 CFD 结果是 33 mm，估算与仿真相差约 10%。</p>
+  <p class="prose" data-l="en">This meant going back to the herringbone grooves the original design had avoided. Mixing is the device’s core function, so I accepted the higher fouling risk of grooves, and listed checking shear and dead zones in the grooves as a follow-up.</p>
+  <p class="prose" data-l="zh">这意味着要回到初始设计刻意避开的人字形凹槽。混合是器件的核心功能，所以我接受凹槽更高的堵塞风险，并把检查凹槽内的剪切和死区列为后续工作。</p>
+
+  <p class="prose" data-l="en">Before building anything, I checked feasibility by hand:</p>
+  <p class="prose" data-l="zh">动手之前，我先手算了可行性：</p>
+
+  <div class="calc">
+    <div><b>Pe ≈ 2×10⁴</b><span><span data-l="en">Same range as Stroock’s experiments, so his scaling applies: about 50 channel widths, or ~30 mm, to mix.</span><span data-l="zh">与 Stroock 实验处于同一范围，可以用他的结论：约 50 倍通道宽度（约 30 mm）混匀。</span></span></div>
+    <div><b>Re ≈ 13, ΔP ≈ 0.4 kPa</b><span><span data-l="en">Still laminar, and the pressure drop is about 500× below what the PDMS–glass bond holds: no leaks.</span><span data-l="zh">仍是层流；压降比 PDMS–玻璃键合能承受的压力低约 500 倍，不会漏液。</span></span></div>
+    <div><b>125 µm grooves</b><span><span data-l="en">Several print layers deep, so the 3D-printed mold can still make them.</span><span data-l="zh">是几个打印层的厚度，3D 打印模具仍能做出来。</span></span></div>
+  </div>
+  <p class="prose" data-l="en">The CFD of the final geometry then gave 33 mm to reach MI = 0.9, within about 10% of the 30 mm estimate.</p>
+  <p class="prose" data-l="zh">最终几何的 CFD 结果是 33 mm 达到 MI = 0.9，与 30 mm 的估算相差约 10%。</p>
 
   <div class="tbl"><table class="dec">
     <thead><tr><th><span data-l="en">Decision</span><span data-l="zh">决策</span></th><th><span data-l="en">Choice</span><span data-l="zh">选择</span></th><th><span data-l="en">Why</span><span data-l="zh">原因</span></th></tr></thead>
@@ -289,6 +336,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
 
   <h2 id="results"><span data-l="en">Results: V1 vs V2</span><span data-l="zh">结果：V1 与 V2 对比</span></h2>
 
+  <figure class="plot"><img src="sections.png" alt="Eight V2 cross-sections, one per herringbone cycle, showing the two streams being folded together" loading="lazy">
+    <figcaption><span data-l="en">Redesigned mixer (V2): cross-sections after 0 to 7 herringbone cycles. Red = stream 1, blue = stream 2; uniform colour means mixed.</span><span data-l="zh">改进后的混合器（V2）在 0–7 个人字形周期后的截面浓度。红色为流体 1，蓝色为流体 2，颜色均匀表示混合完成。</span></figcaption></figure>
   <p class="prose" data-l="en">Same flow rates, fluids and solver settings for both. The channels differ in length, so the top views are not at the same scale.</p>
   <p class="prose" data-l="zh">两个模型的流量、流体和求解设置完全相同。两条通道长度不同，所以俯视图比例尺不一样。</p>
 
@@ -355,6 +404,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
   <h2 id="limits"><span data-l="en">Limitations and next steps</span><span data-l="zh">局限性与下一步</span></h2>
 
   <ul class="prose">
+    <li data-l="en">Herringbone grooves carry a higher clogging risk than streamlined pillars; shear and dead zones in the grooves still need to be checked.</li>
+    <li data-l="zh">人字形凹槽的堵塞风险比流线型柱子高，凹槽内的剪切和死区还需要检查。</li>
     <li data-l="en">Fluid conductivities are assumed values for DI water and saline/PBS; the next step is to measure them.</li>
     <li data-l="zh">电导率是去离子水和盐水/PBS 的假设值，下一步需要实测。</li>
     <li data-l="en">V2 was solved on a Normal mesh only; a mesh-convergence study and the V2 pressure drop are still to do.</li>
