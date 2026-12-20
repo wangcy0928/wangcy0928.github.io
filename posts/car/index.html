@@ -239,6 +239,35 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;b
     <li data-l="en"><code>loop()</code>: schedules web handling, PID updates, sensor reads, and mode-specific behavior.</li>
     <li data-l="zh"><code>loop()</code>：调度网页处理、PID 更新、传感器读取和各模式的行为。</li>
   </ul>
+  <!-- ============ Hardware Iterations ============ -->
+  <h2><span data-l="en">Hardware Iterations</span><span data-l="zh">硬件迭代</span></h2>
+  <figure><img src="v2-cad.jpg" alt="V2 CAD model">
+    <figcaption><span data-l="en">V2 CAD model</span><span data-l="zh">V2 CAD 模型</span></figcaption></figure>
+  <figure><img src="v1-side.jpg" alt="V1 side view">
+    <figcaption><span data-l="en">V1 side view</span><span data-l="zh">V1 侧视图</span></figcaption></figure>
+  <figure><img src="v2-front.jpg" alt="V2 front view">
+    <figcaption><span data-l="en">V2 front view</span><span data-l="zh">V2 前视图</span></figcaption></figure>
+  <figure><img src="v2-bottom.jpg" alt="V2 bottom view">
+    <figcaption><span data-l="en">V2 bottom view</span><span data-l="zh">V2 底视图</span></figcaption></figure>
+  <p class="prose" data-l="en">The first version validated the drivetrain, web control, and encoder feedback. The second version reorganized the chassis, wiring, controller placement, sensor mounting, and power distribution to make the platform more reliable for autonomous testing.</p>
+  <p class="prose" data-l="zh">第一版完成了传动系统、网页控制和编码器反馈的验证。第二版重新组织底盘、布线、控制器位置、传感器安装和供电分配，使平台更适合可靠的自主测试。</p>
+
+  <!-- ============ Results ============ -->
+  <h2><span data-l="en">Results</span><span data-l="zh">结果</span></h2>
+  <figure><video src="wallfollow.mp4" poster="wallfollow-poster.jpg" controls playsinline preload="metadata" style="max-width:420px;margin:0 auto"></video>
+    <figcaption><span data-l="en">Wall-following demo</span><span data-l="zh">沿墙行驶演示</span></figcaption></figure>
+  <ul class="prose">
+    <li data-l="en">Built a complete ESP32-S3 mobile robot with Wi-Fi control, telemetry, and runtime tuning.</li>
+    <li data-l="zh">完成具备 Wi-Fi 控制、遥测和运行时调参功能的 ESP32-S3 移动机器人。</li>
+    <li data-l="en">Implemented four-wheel closed-loop speed control using quadrature encoder feedback.</li>
+    <li data-l="zh">通过正交编码器反馈实现四轮闭环速度控制。</li>
+    <li data-l="en">Added ToF-based wall following and obstacle handling.</li>
+    <li data-l="zh">实现基于 ToF 的沿墙行驶与障碍处理。</li>
+    <li data-l="en">Added Vive-based pose estimation and multi-stage waypoint navigation.</li>
+    <li data-l="zh">实现基于 Vive 的位姿估计和多阶段航点导航。</li>
+    <li data-l="en">Reworked the mechanical/electrical layout from V1 to V2 for cleaner wiring, stronger sensor mounting, and more reliable testing.</li>
+    <li data-l="zh">将机械/电气布局由 V1 优化至 V2，获得更清晰的布线、更稳固的传感器安装和更可靠的测试表现。</li>
+  </ul>
 </article>
 
 
