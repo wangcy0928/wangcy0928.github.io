@@ -120,6 +120,17 @@ pre.flow{margin:0;overflow-x:auto;padding:18px 20px;border:1px solid var(--line)
 .mods p{color:var(--muted);font-size:15px}
 @media (max-width:640px){.mods div{grid-template-columns:1fr}}
 
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.road li{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.road li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:17px;line-height:1}
+.road .n{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.road b{font-size:16px;font-weight:600;line-height:1.3}
+.road p{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.road .r{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;line-height:1.35;color:var(--accent-warm)}
+.road .ok{border-color:var(--good)}
+.road .ok .r{color:var(--good)}
+@media (max-width:860px){.road{grid-template-columns:1fr}.road li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
+
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;
   padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 </style>
@@ -172,6 +183,26 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
     <li data-l="en">Start and stop smoothly, from wherever the upstream arm left the cup.</li>
     <li data-l="zh">从上游机械臂交接时的实际位置出发，平稳启动、平稳停止。</li>
   </ul>
+
+  <!-- ============ Roadmap ============ -->
+  <h2><span data-l="en">Technical Roadmap: Fixing the Cup Sag</span><span data-l="zh">技术路线：解决杯子下沉</span></h2>
+  <ol class="road">
+    <li><span class="n">1</span><b><span data-l="en">Gazebo simulation</span><span data-l="zh">Gazebo 仿真</span></b>
+      <p data-l="en">The motion worked, but no sag showed up.</p><p data-l="zh">运动没有问题，也看不到下沉。</p>
+      <span class="r"><span data-l="en">Next: real arm</span><span data-l="zh">下一步：上真机</span></span></li>
+    <li><span class="n">2</span><b><span data-l="en">v1: P control</span><span data-l="zh">v1：P 控制</span></b>
+      <p data-l="en">On the real arm, the filled cup dropped below its target height.</p><p data-l="zh">真机上，装满的杯子低于目标高度。</p>
+      <span class="r"><span data-l="en">15–20 mm sag</span><span data-l="zh">下沉 15–20 mm</span></span></li>
+    <li><span class="n">3</span><b><span data-l="en">v2: pre-computed path</span><span data-l="zh">v2：提前算好轨迹</span></b>
+      <p data-l="en">No feedback, and the cup shook. A liquid could have spilled.</p><p data-l="zh">没有反馈，杯子会抖。装液体可能会洒。</p>
+      <span class="r"><span data-l="en">Dropped</span><span data-l="zh">放弃</span></span></li>
+    <li class="ok"><span class="n">4</span><b><span data-l="en">v3: PI control</span><span data-l="zh">v3：PI 控制</span></b>
+      <p data-l="en">Raised the P gain and added an integral term, tuned on the real arm.</p><p data-l="zh">加大 P，并加入积分项 I，在真机上调参。</p>
+      <span class="r"><span data-l="en">Under 2 mm sag</span><span data-l="zh">下沉小于 2 mm</span></span></li>
+    <li class="ok"><span class="n">5</span><b><span data-l="en">Demo day</span><span data-l="zh">演示日</span></b>
+      <p data-l="en">v3 ran live on the real arm.</p><p data-l="zh">v3 在真机上现场运行。</p>
+      <span class="r"><span data-l="en">No spills</span><span data-l="zh">没有洒</span></span></li>
+  </ol>
 
   <!-- ============ Program Logic ============ -->
   <h2><span data-l="en">Program Logic Structure</span><span data-l="zh">程序逻辑结构</span></h2>
