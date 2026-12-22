@@ -112,6 +112,8 @@ pre.flow{margin:0;overflow-x:auto;padding:18px 20px;border:1px solid var(--line)
 .diagram{border:1px solid var(--line);background:#fff;padding:20px;overflow-x:auto;min-height:120px}
 .diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .diagram .wait{color:#69736e;font-size:14px;text-align:center}
+.diagram.loop{min-height:0}
+.diagram.loop img{display:block;width:100%;min-width:680px;height:auto}
 .math{overflow-x:auto;padding:14px 18px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .mods{display:grid;gap:0;border:1px solid var(--line)}
 .mods div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
@@ -204,10 +206,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
       <span class="r"><span data-l="en">No spills</span><span data-l="zh">没有洒</span></span></li>
   </ol>
 
-  <!-- ============ Program Logic ============ -->
-  <h2><span data-l="en">Program Logic Structure</span><span data-l="zh">程序逻辑结构</span></h2>
-  <div class="diagram" data-l="en" data-mermaid="logic-en"><p class="wait">Loading diagram…</p></div>
-  <div class="diagram" data-l="zh" data-mermaid="logic-zh"><p class="wait">图表加载中…</p></div>
+  <!-- ============ Control Loop (v3) ============ -->
+  <h2><span data-l="en">How the Height Control Works (v3)</span><span data-l="zh">高度控制回路（v3）</span></h2>
+  <p class="prose" data-l="en">100 times a second, the controller measures where the cup is, compares it with the target, and corrects the difference.</p>
+  <p class="prose" data-l="zh">控制器每秒 100 次：测出杯子在哪，和目标比较，再修正差距。</p>
+  <div class="diagram loop" data-l="en"><img src="loop_v3_en.svg" alt="Height control loop: target position minus actual cup position gives the error; a PI controller turns it into a velocity; inverse kinematics turns that into joint commands for the Panda arm; forward kinematics turns the joint angles back into the cup position."></div>
+  <div class="diagram loop" data-l="zh"><img src="loop_v3_zh.svg" alt="高度控制回路：目标位置减去杯子实际位置得到误差，PI 控制器把误差变成速度，逆运动学换算成关节指令发给 Panda 机械臂，正运动学再用关节角度算出杯子实际位置。"></div>
 
   <!-- ============ Design Evolution ============ -->
   <h2><span data-l="en">Design Evolution: v1 → v4</span><span data-l="zh">设计迭代：v1 → v4</span></h2>
@@ -360,46 +364,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
 })();
 </script>
 
-<script type="text/plain" id="logic-en">
-flowchart TD
-    A["Cup handed over by upstream arm"] --> B["Read joint angles q"]
-    B --> C["FK: start pose x0, R_home<br/>(centre the ellipse here)"]
-    C --> D["100 Hz control loop"]
-    D --> E["Desired pose on ellipse<br/>x_des, v_des with smooth ramp"]
-    E --> F["Measure q, run FK<br/>current x, R"]
-    F --> G["Task-space feedback<br/>v = v_des + K·e"]
-    F --> H["Orientation feedback<br/>ω = k_r·e_R"]
-    G --> I["Damped least-squares IK<br/>dq = J⁺ [v; ω]"]
-    H --> I
-    I --> J["Null space: pull joints<br/>back to start pose"]
-    J --> K["Scale dq to joint<br/>velocity limits"]
-    K --> L["Integrate command<br/>q_cmd += dt·dq"]
-    L --> M["Send q_cmd, dq to robot"]
-    M --> N{"20 s done?"}
-    N -- No --> D
-    N -- Yes --> O["Smooth ramp-out, hold 1 s"]
-    O --> P["Hand cup to next station"]
-</script>
-<script type="text/plain" id="logic-zh">
-flowchart TD
-    A["上游机械臂交接杯子"] --> B["读取关节角 q"]
-    B --> C["正运动学：起始位姿 x0、R_home<br/>（椭圆中心取在这里）"]
-    C --> D["100 Hz 控制循环"]
-    D --> E["计算椭圆上的目标位姿<br/>x_des、v_des（带平滑启停）"]
-    E --> F["测量 q，正运动学<br/>得到当前 x、R"]
-    F --> G["任务空间反馈<br/>v = v_des + K·e"]
-    F --> H["姿态反馈<br/>ω = k_r·e_R"]
-    G --> I["阻尼最小二乘逆运动学<br/>dq = J⁺ [v; ω]"]
-    H --> I
-    I --> J["零空间：把关节<br/>拉回初始姿态"]
-    J --> K["按关节速度上限<br/>整体缩放 dq"]
-    K --> L["指令积分<br/>q_cmd += dt·dq"]
-    L --> M["向机器人发送 q_cmd、dq"]
-    M --> N{"20 秒结束？"}
-    N -- 否 --> D
-    N -- 是 --> O["平滑减速，保持 1 秒"]
-    O --> P["把杯子交给下一站"]
-</script>
 <script type="text/plain" id="evo-en">
 flowchart TD
     V1["v1 · P-only control<br/>integrate from measured q"] -- "cup sagged 15–20 mm" --> V2["v2 · offline plan + replay<br/>no feedback"]
