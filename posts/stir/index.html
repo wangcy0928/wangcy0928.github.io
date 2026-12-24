@@ -215,8 +215,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
 
   <!-- ============ Design Evolution ============ -->
   <h2><span data-l="en">Design Evolution: v1 → v4</span><span data-l="zh">设计迭代：v1 → v4</span></h2>
-  <p class="prose" data-l="en">The course controller went through three versions on the real robot. Afterwards I rebuilt it from scratch as an open simulation (v4) to understand why each change mattered, and to fix what v3 still got wrong.</p>
-  <p class="prose" data-l="zh">课程版控制器在真机上迭代了三版。之后我从零把它重写成开源仿真（v4），一是弄清楚每次改动为什么有效，二是修掉 v3 遗留的问题。</p>
+  <p class="prose" data-l="en">The course controller went through three versions on the real robot. After the course, I rebuilt it as an open simulation (v4) to understand why the cup sagged, and to improve three things: a smooth stop, tracking without lag, and no separate integral term.</p>
+  <p class="prose" data-l="zh">课程版控制器在真机上迭代了三版。课程结束后，我把它重写成开源仿真（v4），一是弄清楚杯子为什么下沉，二是改进三点：停得平稳、跟踪不滞后、不需要单独的积分项。</p>
   <div class="diagram" data-l="en" data-mermaid="evo-en"><p class="wait">Loading diagram…</p></div>
   <div class="diagram" data-l="zh" data-mermaid="evo-zh"><p class="wait">图表加载中…</p></div>
 
@@ -337,8 +337,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
   <!-- ============ Limitations ============ -->
   <h2><span data-l="en">Limitations</span><span data-l="zh">局限</span></h2>
   <ul class="prose">
-    <li data-l="en">v4 has only run in simulation. The ROS port runs end to end against a stand-in for the course interface but has not been tested on hardware.</li>
-    <li data-l="zh">v4 只在仿真中运行过。ROS 移植版已经在课程接口的替身上跑通，但还没上真机测试。</li>
+    <li data-l="en">v4 is a rebuild I made after the course, and it has only run in simulation. The ROS port runs end to end against a stand-in for the course interface but has not been tested on hardware.</li>
+    <li data-l="zh">v4 是课后重写的版本，只在仿真中运行过。ROS 移植版已经在课程接口的替身上跑通，但还没上真机测试。</li>
     <li data-l="en">The robot model is simplified (no full dynamics). It is calibrated only so that v1 sags 15–20 mm, as seen on the real robot, so trends are more reliable than exact numbers.</li>
     <li data-l="zh">机器人模型是简化的（没有完整动力学），只按真机上观察到的 v1 下沉 15–20 mm 做了标定，因此趋势比具体数值更可信。</li>
   </ul>
