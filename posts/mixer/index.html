@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LNP Micromixer | Changyu Wang</title>
-<meta name="description" content="Passive microfluidic mixer for drug nanoparticle (LNP) formulation with on-chip impedance electrodes: CAD, 3D-printed mold and PDMS prototype, CFD diagnosis of the first design, herringbone redesign and COMSOL verification. Outlet mixing index 0.15 to 0.98.">
+<meta name="description" content="Passive microfluidic mixer for drug nanoparticle (LNP) formulation with on-chip impedance electrodes: SolidWorks CAD, 3D-printed mold and PDMS prototype, CFD diagnosis of the first design, herringbone redesign and COMSOL verification. Outlet mixing index 0.15 to 0.98.">
 <script>
 try{var t=localStorage.getItem('cw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 try{if(localStorage.getItem('cw-lang')==='zh')document.documentElement.lang='zh-CN'}catch(e){}
@@ -191,7 +191,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
   <div class="diagram" data-l="zh" data-mermaid="struct-zh"><p class="wait">图表加载中…</p></div>
 
   <div class="figs">
-  <figure class="plot"><img src="mold_cad.jpg" alt="CAD render of the 3D-printable casting mold" loading="lazy"><figcaption><span data-l="en">Casting mold (CadQuery CAD), sized for a ~50 µm resin printer.</span><span data-l="zh">浇注模具（CadQuery CAD），按约 50 µm 精度的树脂打印机设计。</span></figcaption></figure>
+  <figure class="plot"><img src="mold_cad.jpg" alt="CAD render of the 3D-printable casting mold" loading="lazy"><figcaption><span data-l="en">Casting mold (CAD), sized for a ~50 µm resin printer.</span><span data-l="zh">浇注模具（CAD），按约 50 µm 精度的树脂打印机设计。</span></figcaption></figure>
   <figure class="plot"><img src="device_cad.jpg" alt="CAD render of the PDMS block on a glass slide with gold electrode pads" loading="lazy"><figcaption><span data-l="en">PDMS block bonded on the electrode slide (CAD).</span><span data-l="zh">PDMS 块键合在电极玻璃片上（CAD）。</span></figcaption></figure>
   </div>
 
@@ -216,11 +216,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
   </ul>
 
   <div class="math">\[ Re=\frac{\rho U D_h}{\mu},\qquad Pe=\frac{U W}{D},\qquad L_{mix}\approx 50\,W \]</div>
-  <h3><span data-l="en">Parametric CAD and fabrication</span><span data-l="zh">参数化 CAD 与制造</span></h3>
+  <h3><span data-l="en">CAD, flow check and fabrication</span><span data-l="zh">CAD、流场检查与制造</span></h3>
 
   <ul class="prose">
-    <li data-l="en">Built the device and its casting mold as parametric CadQuery (Python) models, so each design change regenerates the mold.</li>
-    <li data-l="zh">用 CadQuery（Python）把器件和浇注模具建成参数化模型，每次修改设计都能直接重新生成模具。</li>
+    <li data-l="en">Modelled the device and its 3D-printed casting mold in SolidWorks, and checked the velocity field and flow balance with SolidWorks Flow Simulation.</li>
+    <li data-l="zh">用 SolidWorks 完成器件和 3D 打印浇注模具的建模，并用 SolidWorks Flow Simulation 检查速度场和流量平衡。</li>
     <li data-l="en">Process: 3D-print the resin mold → cast PDMS (Sylgard 184, 10:1) → pattern Ti/Au electrodes on glass by photolithography and lift-off → O₂-plasma bond.</li>
     <li data-l="zh">工艺：3D 打印树脂模具 → 浇注 PDMS（Sylgard 184，10:1）→ 在玻璃上用光刻和剥离制作 Ti/Au 电极 → O₂ 等离子键合。</li>
   </ul>
@@ -228,12 +228,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
   <h3><span data-l="en">Coupled COMSOL model</span><span data-l="zh">COMSOL 多物理场耦合模型</span></h3>
 
   <ul class="prose">
-    <li data-l="en">Extracted the fluid domain from the CAD with a Boolean subtraction in CadQuery.</li>
-    <li data-l="zh">在 CadQuery 中用布尔运算从 CAD 提取流体域。</li>
+    <li data-l="en">Extracted the fluid domain from the CAD model by Boolean subtraction (outer box minus the PDMS body).</li>
+    <li data-l="zh">用布尔运算从 CAD 模型中提取流体域（外包长方体减去 PDMS 实体）。</li>
     <li data-l="en">Coupled three physics in sequence: laminar flow → concentration of the two liquids → electric current. Conductivity follows the local concentration, so the model predicts what the electrodes will read.</li>
     <li data-l="zh">依次耦合三个物理场：层流 → 两种液体的浓度 → 电流。电导率随局部浓度变化，所以模型能预测电极的读数。</li>
-    <li data-l="en">Cross-checked the flow against SolidWorks Flow Simulation and the mixing against a particle-tracking CFD model.</li>
-    <li data-l="zh">用 SolidWorks Flow Simulation 交叉验证流场，用粒子追踪 CFD 模型交叉验证混合结果。</li>
+    <li data-l="en">Cross-checked the peak velocity against SolidWorks Flow Simulation (70 vs. 69 mm/s) and the mixing against a particle-tracking CFD model.</li>
+    <li data-l="zh">用 SolidWorks Flow Simulation 交叉验证峰值速度（70 对 69 mm/s），用粒子追踪 CFD 模型交叉验证混合结果。</li>
   </ul>
 
   <h3><span data-l="en">Mixing index in MATLAB</span><span data-l="zh">用 MATLAB 计算混合指数</span></h3>
@@ -299,8 +299,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
   <ul class="prose">
     <li data-l="en">Analysed the flow and sized the channel, mixer and pressure budget.</li>
     <li data-l="zh">分析流动，确定通道、混合段尺寸和压力余量。</li>
-    <li data-l="en">Built the parametric CAD of the device and the 3D-printable casting mold used for the prototype.</li>
-    <li data-l="zh">完成器件参数化 CAD 和用于浇注原型的 3D 打印模具设计。</li>
+    <li data-l="en">Modelled the device and the 3D-printed casting mold used for the prototype in SolidWorks, and ran the SolidWorks Flow Simulation velocity check.</li>
+    <li data-l="zh">用 SolidWorks 完成器件和用于浇注原型的 3D 打印模具建模，并完成 SolidWorks Flow Simulation 速度分析。</li>
     <li data-l="en">Ran the simulations that found V1’s failure and traced its cause.</li>
     <li data-l="zh">完成发现 V1 失效的仿真，并找出原因。</li>
     <li data-l="en">Redesigned the mixer (V2) and built and debugged the coupled COMSOL models of both designs.</li>
